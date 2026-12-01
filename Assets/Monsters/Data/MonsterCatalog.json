@@ -1,0 +1,813 @@
+{
+    "totalPlanned": 101,
+    "monsters": [
+        {
+            "monsterId": "M001",
+            "monsterName": "Brumar",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M001_Brumar.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M002",
+            "monsterName": "Pyrrik",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M002_Pyrrik.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M003",
+            "monsterName": "Folhurno",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M003_Folhurno.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M004",
+            "monsterName": "Voltaris",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M004_Voltaris.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M005",
+            "monsterName": "Arenox",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M005_Arenox.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M006",
+            "monsterName": "Nymora",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M006_Nymora.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M007",
+            "monsterName": "Cravel",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M007_Cravel.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M008",
+            "monsterName": "Celestia",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M008_Celestia.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M009",
+            "monsterName": "Mordrill",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M009_Mordrill.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M010",
+            "monsterName": "Sopor",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M010_Sopor.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M011",
+            "monsterName": "Solnix",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M011_Solnix.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M012",
+            "monsterName": "Glacivex",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M012_Glacivex.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M013",
+            "monsterName": "Mossgrim",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M013_Mossgrim.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M014",
+            "monsterName": "Kairo",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M014_Kairo.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M015",
+            "monsterName": "Terragon",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M015_Terragon.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M016",
+            "monsterName": "Corallin",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M016_Corallin.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M017",
+            "monsterName": "Noxara",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M017_Noxara.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M018",
+            "monsterName": "Luxwing",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M018_Luxwing.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M019",
+            "monsterName": "Ferrovul",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M019_Ferrovul.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M020",
+            "monsterName": "Astralyn",
+            "status": "data_prepared",
+            "prefab": "",
+            "data": "Assets/Monsters/Data/M020_Astralyn.json",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M021",
+            "monsterName": "Cindrak",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M021_Cindrak.prefab",
+            "data": "Assets/Monsters/Data/M021_Cindrak.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M022",
+            "monsterName": "Frosthorn",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M022_Frosthorn.prefab",
+            "data": "Assets/Monsters/Data/M022_Frosthorn.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M023",
+            "monsterName": "Sylvaro",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M023_Sylvaro.prefab",
+            "data": "Assets/Monsters/Data/M023_Sylvaro.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M024",
+            "monsterName": "Voltrik",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M024_Voltrik.prefab",
+            "data": "Assets/Monsters/Data/M024_Voltrik.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M025",
+            "monsterName": "Geodrum",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M025_Geodrum.prefab",
+            "data": "Assets/Monsters/Data/M025_Geodrum.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M026",
+            "monsterName": "Maridune",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M026_Maridune.prefab",
+            "data": "Assets/Monsters/Data/M026_Maridune.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M027",
+            "monsterName": "Umbryx",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M027_Umbryx.prefab",
+            "data": "Assets/Monsters/Data/M027_Umbryx.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M028",
+            "monsterName": "Solara",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M028_Solara.prefab",
+            "data": "Assets/Monsters/Data/M028_Solara.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M029",
+            "monsterName": "Ferrugrim",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M029_Ferrugrim.prefab",
+            "data": "Assets/Monsters/Data/M029_Ferrugrim.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M030",
+            "monsterName": "Aetheron",
+            "status": "completed",
+            "prefab": "Assets/Monsters/Prefabs/M030_Aetheron.prefab",
+            "data": "Assets/Monsters/Data/M030_Aetheron.asset",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M031",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M032",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M033",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M034",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M035",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M036",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M037",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M038",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M039",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M040",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M041",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M042",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M043",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M044",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M045",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M046",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M047",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M048",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M049",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M050",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M051",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M052",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M053",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M054",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M055",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M056",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M057",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M058",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M059",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M060",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M061",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M062",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M063",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M064",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M065",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M066",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M067",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M068",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M069",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M070",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M071",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M072",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M073",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M074",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M075",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M076",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M077",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M078",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M079",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M080",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M081",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M082",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M083",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M084",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M085",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M086",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M087",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M088",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M089",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M090",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M091",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M092",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M093",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M094",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M095",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M096",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M097",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M098",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M099",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M100",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        },
+        {
+            "monsterId": "M101",
+            "monsterName": "",
+            "status": "pending",
+            "prefab": "",
+            "data": "",
+            "evolutionTarget": ""
+        }
+    ]
+}

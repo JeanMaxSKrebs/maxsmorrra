@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M025_Geodrum
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M025
+  monsterName: Geodrum
+  species: Colosso Geodo
+  description: "Golem anf\xEDbio de pedras lisas com um n\xFAcleo mineral pulsante."
+  element: Terra
+  biome: Vale de Cristais
+  rarity: "\xC9pica"
+  level: 1
+  health: 170
+  attack: 22
+  defense: 27
+  speed: 5
+  experience: 132
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Pulso Geodo
+  - Terremoto Fatiado
+  passiveAbility: "N\xFAcleo Cristalino"
+  preferredDungeon: Catacumba Mineral
+  preferredHabitat: "Vales subterr\xE2neos"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

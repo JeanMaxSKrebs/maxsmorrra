@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M026_Maridune
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M026
+  monsterName: Maridune
+  species: Raia das Profundezas
+  description: Raia ampla que navega no ar como uma corrente marinha.
+  element: Agua
+  biome: "Ba\xEDa Noturna"
+  rarity: Rara
+  level: 1
+  health: 122
+  attack: 21
+  defense: 17
+  speed: 16
+  experience: 97
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Ondula\xE7\xE3o Abissal"
+  - Cauda de Jato
+  passiveAbility: Nado Levitante
+  preferredDungeon: "Ba\xEDa Oculta"
+  preferredHabitat: Bacias costeiras
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

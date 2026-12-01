@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M021_Cindrak
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M021
+  monsterName: Cindrak
+  species: "Crust\xE1ceo Vulc\xE2nico"
+  description: "Crust\xE1ceo pesado com pin\xE7as aquecidas por veios de lava."
+  element: Fogo
+  biome: "Costa \xCDgnea"
+  rarity: Rara
+  level: 1
+  health: 139
+  attack: 26
+  defense: 21
+  speed: 8
+  experience: 98
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Pin\xE7a Vulc\xE2nica"
+  - Casca Fervente
+  passiveAbility: Forja Interior
+  preferredDungeon: Caldeira Submersa
+  preferredHabitat: "Costas vulc\xE2nicas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.
