@@ -70,10 +70,19 @@ adb install -r Builds/Android/MAXSMORRA.apk
 
 Abra o app na biblioteca do Quest em `Aplicativos não reconhecidos` ou `Desconhecidos`.
 
-## Próximas etapas
+## Pendências verificadas
 
-- Completar os assets reais M031-M101.
-- Criar as cenas 00, 01 e 02 com o XR Origin existente.
-- Configurar o menu VR com ray interactors e controles reais.
-- Validar construção, preview, seleção e remoção em VR.
-- Gerar e publicar o APK Quest e o EXE Windows.
+- Monstros M031-M101: ainda não foram gerados com prefabs, dados, materiais e colliders reais.
+- Próximo lote: M051-M060 está preparado no gerador, mas não existe em disco e não foi confirmado no catálogo/progresso.
+- Lotes seguintes: M061-M070, M071-M080, M081-M090 e M091-M101 ainda dependem de execução no Unity.
+- Spritesheets/referências visuais: nenhum PNG, JPG, TGA, BMP, WEBP, PSD, ASE ou ASEPRITE foi confirmado no workspace.
+- Cenas 00, 01 e 02: precisam ser criadas ou validadas no Unity com o XR Origin existente.
+- Menu VR: precisa de integração, ray interactors, categorias, miniaturas, seleção e navegação reais.
+- KayKit: os três pacotes estão extraídos, mas prefabs, classificações e integração na cena ainda não foram validados no Unity.
+- Construção VR: validar preview, encaixe na grade, rotação, construção e remoção em runtime.
+- Builds: nenhum `.apk`, `.aab` ou `.exe` foi validado como executável/publicado.
+- Git: os assets locais não acompanhados ainda precisam de staging após a geração real; não devem ser publicados automaticamente sem revisão.
+
+## Próxima ação concreta
+
+Abrir o projeto no Unity Editor 6000.6.9f1, encerrar instâncias duplicadas e executar `MAXSMORRA > Gerar Monstros M051-M060`. Depois conferir M051-M060 em `Assets/Monsters/`, atualizar os arquivos JSON e continuar pelos lotes M061-M070 até M091-M101.
