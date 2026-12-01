@@ -123,6 +123,7 @@
     "status": "Lotes M001-M030 concluídos; M031-M101 pendentes.",
     "pendingIssues": [
         "Confirmar spritesheets/referencias visuais externas antes de definir evolucoes.",
-        "Criar lote M031-M040."
+        "Criar lote M031-M040.",
+        "Criar lote M041-M050."
     ]
 }

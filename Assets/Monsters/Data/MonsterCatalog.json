@@ -323,7 +323,7 @@
         },
         {
             "monsterId": "M041",
-            "monsterName": "",
+            "monsterName": "Pyrolisk",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -331,7 +331,7 @@
         },
         {
             "monsterId": "M042",
-            "monsterName": "",
+            "monsterName": "Frostbite",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -339,7 +339,7 @@
         },
         {
             "monsterId": "M043",
-            "monsterName": "",
+            "monsterName": "Venophyll",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -347,7 +347,7 @@
         },
         {
             "monsterId": "M044",
-            "monsterName": "",
+            "monsterName": "Ampereon",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -355,7 +355,7 @@
         },
         {
             "monsterId": "M045",
-            "monsterName": "",
+            "monsterName": "Basalith",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -363,7 +363,7 @@
         },
         {
             "monsterId": "M046",
-            "monsterName": "",
+            "monsterName": "Shellwave",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -371,7 +371,7 @@
         },
         {
             "monsterId": "M047",
-            "monsterName": "",
+            "monsterName": "Duskfang",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -379,7 +379,7 @@
         },
         {
             "monsterId": "M048",
-            "monsterName": "",
+            "monsterName": "Prismbee",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -387,7 +387,7 @@
         },
         {
             "monsterId": "M049",
-            "monsterName": "",
+            "monsterName": "Gearfin",
             "status": "pending",
             "prefab": "",
             "data": "",
@@ -395,7 +395,7 @@
         },
         {
             "monsterId": "M050",
-            "monsterName": "",
+            "monsterName": "Voidloom",
             "status": "pending",
             "prefab": "",
             "data": "",
