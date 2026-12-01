@@ -56,7 +56,14 @@ No menu `MAXSMORRRA > Build`:
 
 A cena ativa precisa estar registrada em `EditorBuildSettings`. Abra o Unity Editor real para executar o build: os modos batch podem falhar por bloqueio de processo ou licenciamento.
 
-## Meta Quest
+## APK para Meta Quest
+
+O APK atual está publicado diretamente na branch `main`:
+
+- [Baixar MAXSMORRA.apk](https://raw.githubusercontent.com/JeanMaxSKrebs/maxsmorrra/main/Builds/Android/MAXSMORRA.apk)
+- Versão no Git: commit `3c46d46`
+- Tamanho: 96.658 MB
+- Não existe uma tag/release separada; o arquivo é versionado em `main`.
 
 Para instalar manualmente no Quest:
 
