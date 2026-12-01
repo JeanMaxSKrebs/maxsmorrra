@@ -8,8 +8,9 @@ Projeto Unity VR para Meta Quest, com construção de masmorras e uma coleção 
 - Flow principal: `00_Introduction` -> `01_MainMenu` -> `02_DungeonBuilder`.
 - Construção modular em `Assets/Scripts/Dungeon/`.
 - Sistema de catálogo e progresso em `Assets/Monsters/Data/`.
-- Lotes M001-M030 com estrutura implementada no gerador.
-- Lotes M031-M060 preparados em especificações Editor.
+- Lotes M001-M030 registrados no catálogo; os dados existem no gerador legado.
+- Lote M051-M060 preparado no gerador, mas ainda não confirmado como criado em disco.
+- A última tentativa em modo batch iniciou o Unity, mas terminou sem registrar a mensagem `[MAXSMORRA] Lote M051-M060 gerado` nem criar prefabs/dados para M051-M060.
 - Nenhum `.apk`, `.aab` ou `.exe` deve ser considerado pronto até o build ser concluído no Unity.
 - Nenhum spritesheet original foi encontrado no workspace. Os monstros adicionados até agora são designs originais.
 
