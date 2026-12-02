@@ -43,24 +43,28 @@ public class MAXSMORRAInstaller : EditorWindow
                 "MAXSMORRAFlow ainda nao foi compilado. Abra o projeto no Unity uma vez, aguarde a compilacao e tente novamente."
             );
 
-        string samplePath = AssetDatabase.FindAssets("SampleScene t:Scene")
-            .Select(AssetDatabase.GUIDToAssetPath)
-            .FirstOrDefault();
-
-        if (string.IsNullOrEmpty(samplePath))
+        // BasicScene is the project's actual VR template scene (XR Origin + XR Interaction Manager).
+        string templatePath = "Assets/Scenes/BasicScene.unity";
+        if (!File.Exists(templatePath))
+        {
+            templatePath = AssetDatabase.FindAssets("BasicScene t:Scene")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault();
+        }
+        if (string.IsNullOrEmpty(templatePath))
             throw new System.IO.FileNotFoundException(
-                "SampleScene nao encontrada. O projeto precisa manter a cena original do VR Template."
+                "BasicScene do VR Template nao encontrada. Ela contem o XR Origin necessario para o Meta Quest."
             );
 
         string gamePath = "Assets/Scenes/02_DungeonBuilder.unity";
         string introPath = "Assets/Scenes/00_Introduction.unity";
         string menuPath = "Assets/Scenes/01_MainMenu.unity";
 
-        if (!File.Exists(gamePath) && !AssetDatabase.CopyAsset(samplePath, gamePath))
+        if (!File.Exists(gamePath) && !AssetDatabase.CopyAsset(templatePath, gamePath))
             throw new System.IO.IOException("Nao foi possivel criar " + gamePath);
-        if (!File.Exists(introPath) && !AssetDatabase.CopyAsset(samplePath, introPath))
+        if (!File.Exists(introPath) && !AssetDatabase.CopyAsset(templatePath, introPath))
             throw new System.IO.IOException("Nao foi possivel criar " + introPath);
-        if (!File.Exists(menuPath) && !AssetDatabase.CopyAsset(samplePath, menuPath))
+        if (!File.Exists(menuPath) && !AssetDatabase.CopyAsset(templatePath, menuPath))
             throw new System.IO.IOException("Nao foi possivel criar " + menuPath);
 
         AssetDatabase.Refresh();
@@ -217,15 +221,18 @@ public class MAXSMORRAFlow : MonoBehaviour
 
     static void BuildScenes()
     {
-        string samplePath = AssetDatabase.FindAssets("SampleScene t:Scene")
-            .Select(AssetDatabase.GUIDToAssetPath)
-            .FirstOrDefault();
+        // Use BasicScene, not SampleScene: it contains the XR Origin and XR Interaction Manager.
+        string templatePath = "Assets/Scenes/BasicScene.unity";
+        if (!File.Exists(templatePath))
+            templatePath = AssetDatabase.FindAssets("BasicScene t:Scene")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault();
 
-        if (string.IsNullOrEmpty(samplePath))
+        if (string.IsNullOrEmpty(templatePath))
         {
             EditorUtility.DisplayDialog(
                 "Erro",
-                "Não encontrei SampleScene. Verifique se a cena original do VR Template ainda existe.",
+                "Nao encontrei BasicScene do VR Template, necessaria para o XR Origin.",
                 "OK"
             );
             return;
