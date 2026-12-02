@@ -71,6 +71,9 @@ public static class MAXSMORRASetupAndBuild
 
     static void PrepareProject()
     {
+        // Import/organize extracted KayKit models into Resources so runtime menus can load them.
+        KayKitAssetOrganizer.OrganizeForBatch();
+
         bool missingScene = false;
         foreach (string scenePath in RequiredScenes)
             if (!File.Exists(scenePath))
