@@ -10,6 +10,20 @@ public static class KayKitAssetOrganizer
     private const string ToolsRoot = KayKitRoot + "/RPGToolsBits";
     private const string ForestRoot = KayKitRoot + "/ForestNaturePack";
 
+    // Safe non-interactive entry point used by the APK build script.
+    public static int OrganizeForBatch()
+    {
+        EnsureFolders();
+        int created = 0;
+        created += OrganizeDungeon();
+        created += OrganizeTools();
+        created += OrganizeForest();
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("MAXSMORRA KayKit: prefabs criados/atualizados para Resources: " + created);
+        return created;
+    }
+
     [MenuItem("MAXSMORRA/KayKit/Organizar assets e gerar prefabs")]
     public static void Organize()
     {
