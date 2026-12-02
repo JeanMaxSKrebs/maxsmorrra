@@ -79,10 +79,14 @@ public static class MAXSMORRASetupAndBuild
             if (!File.Exists(scenePath))
                 missingScene = true;
 
-        if (missingScene)
+        bool missingXRCamera =
+            !SceneContainsCamera(RequiredScenes[1]) ||
+            !SceneContainsCamera(RequiredScenes[2]);
+
+        if (missingScene || missingXRCamera)
         {
-            Debug.LogWarning("MAXSMORRA: cenas ainda nao existem. Criando a partir da SampleScene do VR Template...");
-            MAXSMORRAInstaller.InstallForBatch();
+            Debug.LogWarning("MAXSMORRA: cenas ausentes ou sem camera XR. Preparando novamente a partir da BasicScene; as cenas anteriores serao copiadas para BackupBeforeXRBuild.");
+            MAXSMORRAInstaller.InstallForBatch(missingXRCamera);
         }
 
         foreach (string scenePath in RequiredScenes)
@@ -102,6 +106,19 @@ public static class MAXSMORRASetupAndBuild
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("MAXSMORRA: cenas de Introducao, Menu e Dungeon Builder preparadas.");
+    }
+
+    static bool SceneContainsCamera(string scenePath)
+    {
+        if (!File.Exists(scenePath))
+            return false;
+
+        Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+        foreach (GameObject root in scene.GetRootGameObjects())
+            if (root.GetComponentInChildren<Camera>(true) != null)
+                return true;
+
+        return false;
     }
 
     static void PrepareMenuScene()
