@@ -429,9 +429,18 @@ public class MAXSMORRAFlow : MonoBehaviour
 
         foreach (GameObject obj in objects)
         {
-            if (obj.name == "IntroductionCanvas" ||
-                obj.name == "MAXSMORRACanvas" ||
-                obj.name == "MAXSMORRA_Manager")
+            // Destroying a generated parent invalidates its children in this snapshot.
+            if (obj == null)
+                continue;
+
+            // Only remove generated roots; never inspect destroyed descendants.
+            if (obj.transform.parent != null)
+                continue;
+
+            string objectName = obj.name;
+            if (objectName == "IntroductionCanvas" ||
+                objectName == "MAXSMORRACanvas" ||
+                objectName == "MAXSMORRA_Manager")
             {
                 Object.DestroyImmediate(obj);
             }
