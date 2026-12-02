@@ -20,10 +20,10 @@ public class DungeonBuildController : MonoBehaviour
         selectedItem = item;
         preview = Instantiate(item.PreviewPrefab);
         preview.name = item.ItemName + "_Preview";
+        SetRenderers(preview, true);
+        SetColliders(preview, false);
         previewVisual = preview.GetComponent<DungeonPlacementPreview>();
         if (previewVisual == null) previewVisual = preview.AddComponent<DungeonPlacementPreview>();
-        foreach (Collider collider in preview.GetComponentsInChildren<Collider>(true))
-            collider.enabled = false;
     }
 
     public void CancelPreview()
@@ -48,10 +48,10 @@ public class DungeonBuildController : MonoBehaviour
 
         GameObject placed = Instantiate(selectedItem.PreviewPrefab, position, rotation);
         placed.name = selectedItem.ItemName + "_Placed";
+        SetRenderers(placed, true);
+        SetColliders(placed, true);
         if (placed.GetComponent<DungeonPlacedObject>() == null)
             placed.AddComponent<DungeonPlacedObject>();
-        foreach (Collider collider in placed.GetComponentsInChildren<Collider>(true))
-            collider.enabled = true;
     }
 
     public void RemoveAtCenter()
@@ -84,6 +84,18 @@ public class DungeonBuildController : MonoBehaviour
         preview.transform.position = position;
         bool valid = grid == null || grid.IsValid(position, selectedItem.Footprint, preview.transform.rotation);
         if (previewVisual != null) previewVisual.SetValid(valid);
+    }
+
+    void SetRenderers(GameObject target, bool enabled)
+    {
+        foreach (Renderer renderer in target.GetComponentsInChildren<Renderer>(true))
+            renderer.enabled = enabled;
+    }
+
+    void SetColliders(GameObject target, bool enabled)
+    {
+        foreach (Collider collider in target.GetComponentsInChildren<Collider>(true))
+            collider.enabled = enabled;
     }
 
     Ray GetAimRay()
