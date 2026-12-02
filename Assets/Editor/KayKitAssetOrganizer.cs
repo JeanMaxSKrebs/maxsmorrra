@@ -1,52 +1,44 @@
 #if UNITY_EDITOR
-using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
 
 public static class KayKitAssetOrganizer
 {
-    const string DungeonRoot = "Assets/KayKit/Dungeon";
-    const string ToolsRoot = "Assets/KayKit/RPGTools";
-    const string ForestRoot = "Assets/KayKit/ForestNature";
+    private const string KayKitRoot = "Assets/Art/ThirdParty/KayKit";
+    private const string DungeonRoot = KayKitRoot + "/DungeonPack";
+    private const string ToolsRoot = KayKitRoot + "/RPGToolsBits";
+    private const string ForestRoot = KayKitRoot + "/ForestNaturePack";
 
-    [MenuItem("MAXSMORRA/KayKit/Organizar Prefabs e Atlas")]
+    [MenuItem("MAXSMORRA/KayKit/Organizar assets e gerar prefabs")]
     public static void Organize()
     {
         EnsureFolders();
-        OrganizeDungeon();
-        OrganizeTools();
-        OrganizeForest();
+        int created = 0;
+        created += OrganizeDungeon();
+        created += OrganizeTools();
+        created += OrganizeForest();
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        EditorUtility.DisplayDialog("MAXSMORRA", "Pacotes KayKit organizados em prefabs e categorias.", "OK");
+        EditorUtility.DisplayDialog("MAXSMORRA",
+            "Organização concluída. Novos prefabs criados: " + created +
+            "\nConfira Assets/Prefabs e o relatório KayKit_Import_Report.txt antes de iniciar o Play Mode.", "OK");
     }
 
-    static void EnsureFolders()
+    private static void EnsureFolders()
     {
         string[] folders =
         {
-            "Assets/Prefabs/Dungeon/KayKit",
-            "Assets/Prefabs/Dungeon/KayKit/Structures",
-            "Assets/Prefabs/Dungeon/KayKit/Furniture",
-            "Assets/Prefabs/Dungeon/KayKit/Props",
-            "Assets/Prefabs/Dungeon/KayKit/Traps",
-            "Assets/Prefabs/Dungeon/KayKit/Loot",
-            "Assets/Prefabs/RPGTools",
-            "Assets/Prefabs/Forest",
-            "Assets/Prefabs/Forest/Trees",
-            "Assets/Prefabs/Forest/Rocks",
-            "Assets/Prefabs/Forest/Grass",
-            "Assets/Prefabs/Forest/Bushes",
-            "Assets/Resources/KayKit/Dungeon",
-            "Assets/Resources/KayKit/RPGTools",
-            "Assets/Resources/KayKit/ForestNature",
-            "Assets/Materials/KayKit"
+            "Assets/Art/ThirdParty", "Assets/Art/ThirdParty/KayKit",
+            "Assets/Prefabs/Dungeon", "Assets/Prefabs/Dungeon/Structures",
+            "Assets/Prefabs/Dungeon/Traps", "Assets/Prefabs/Dungeon/Rewards",
+            "Assets/Prefabs/Dungeon/Environment", "Assets/Prefabs/Items",
+            "Assets/Prefabs/Vegetation"
         };
         foreach (string folder in folders) EnsureFolder(folder);
     }
 
-    static void EnsureFolder(string folder)
+    private static void EnsureFolder(string folder)
     {
         if (AssetDatabase.IsValidFolder(folder)) return;
         string parent = Path.GetDirectoryName(folder).Replace("\\", "/");
@@ -55,126 +47,100 @@ public static class KayKitAssetOrganizer
         AssetDatabase.CreateFolder(parent, name);
     }
 
-    static void OrganizeDungeon()
+    private static int OrganizeDungeon()
     {
-        string[] guids = AssetDatabase.FindAssets("t:Model", new[] { DungeonRoot });
-        foreach (string guid in guids)
+        int count = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { DungeonRoot }))
         {
-            string modelPath = AssetDatabase.GUIDToAssetPath(guid);
-            string name = Path.GetFileNameWithoutExtension(modelPath).ToLowerInvariant();
-            if (!name.Contains("_")) continue;
-
-            string category = "Assets/Prefabs/Dungeon/KayKit/Props";
-            if (name.StartsWith("wall") || name.StartsWith("floor") || name.StartsWith("stairs") || name.StartsWith("pillar") || name.StartsWith("column") || name.StartsWith("ceiling")) category = "Assets/Prefabs/Dungeon/KayKit/Structures";
-            else if (name.StartsWith("table") || name.StartsWith("chair") || name.StartsWith("bed") || name.StartsWith("bookshelf") || name.StartsWith("barrel") || name.StartsWith("chair") || name.StartsWith("bench")) category = "Assets/Prefabs/Dungeon/KayKit/Furniture";
-            else if (name.Contains("trap") || name.StartsWith("grate") || name.Contains("spikes") || name.StartsWith("brazier")) category = "Assets/Prefabs/Dungeon/KayKit/Traps";
-            else if (name.StartsWith("chest") || name.StartsWith("coin") || name.StartsWith("gold") || name.StartsWith("gem") || name.StartsWith("key") || name.StartsWith("potion") || name.StartsWith("crate") || name.StartsWith("sack") || name.StartsWith("urn")) category = "Assets/Prefabs/Dungeon/KayKit/Loot";
-
-            CreatePrefab(modelPath, category, false, category.Contains("Structures") || category.Contains("Furniture"));
-        CreateResourcePrefab(modelPath, "Assets/Resources/KayKit/Dungeon", category.Contains("Structures") || category.Contains("Furniture"));
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+            string target = "Assets/Prefabs/Dungeon/Environment";
+            if (ContainsAny(name, "wall", "floor", "window", "door", "room", "corridor", "arch", "pillar", "column", "stairs", "ceiling", "bridge"))
+                target = "Assets/Prefabs/Dungeon/Structures";
+            if (ContainsAny(name, "trap", "spike", "blade", "saw", "pit", "grate", "snare"))
+                target = "Assets/Prefabs/Dungeon/Traps";
+            if (ContainsAny(name, "chest", "coin", "gold", "gem", "key", "potion", "loot", "treasure", "reward"))
+                target = "Assets/Prefabs/Dungeon/Rewards";
+            count += CreatePrefab(path, target, true);
         }
+        return count;
     }
 
-    static void OrganizeTools()
+    private static int OrganizeTools()
     {
-        string[] guids = AssetDatabase.FindAssets("t:Model", new[] { ToolsRoot });
-        foreach (string guid in guids)
+        int count = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { ToolsRoot }))
         {
-            string modelPath = AssetDatabase.GUIDToAssetPath(guid);
-            string name = Path.GetFileNameWithoutExtension(modelPath).ToLowerInvariant();
-            if (name.Contains("texture") || name.Contains("map") || name.Contains("blueprint") && !name.Contains("blueprint")) continue;
-            CreatePrefab(modelPath, "Assets/Prefabs/RPGTools", true, false);
-            CreateResourcePrefab(modelPath, "Assets/Resources/KayKit/RPGTools", false);
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+            if (ContainsAny(name, "texture", "normal", "roughness", "metallic", "atlas")) continue;
+            count += CreatePrefab(path, "Assets/Prefabs/Items", false);
         }
+        return count;
     }
 
-    static void OrganizeForest()
+    private static int OrganizeForest()
     {
-        string[] guids = AssetDatabase.FindAssets("t:Model", new[] { ForestRoot });
-        foreach (string guid in guids)
+        int count = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { ForestRoot }))
         {
-            string modelPath = AssetDatabase.GUIDToAssetPath(guid);
-            string name = Path.GetFileNameWithoutExtension(modelPath).ToLowerInvariant();
-            if (name.Contains("texture")) continue;
-
-            string category = "Assets/Prefabs/Forest";
-            if (name.StartsWith("tree")) category = "Assets/Prefabs/Forest/Trees";
-            else if (name.StartsWith("rock") || name.StartsWith("pebble") || name.StartsWith("cliff") || name.StartsWith("hill")) category = "Assets/Prefabs/Forest/Rocks";
-            else if (name.StartsWith("grass")) category = "Assets/Prefabs/Forest/Grass";
-            else if (name.StartsWith("bush")) category = "Assets/Prefabs/Forest/Bushes";
-
-            bool collider = name.StartsWith("tree") || name.StartsWith("rock") || name.StartsWith("bush") || name.StartsWith("cliff") || name.StartsWith("hill");
-            CreatePrefab(modelPath, category, false, collider);
-            CreateResourcePrefab(modelPath, "Assets/Resources/KayKit/ForestNature", collider);
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+            if (ContainsAny(name, "texture", "normal", "roughness", "metallic", "atlas")) continue;
+            count += CreatePrefab(path, "Assets/Prefabs/Vegetation", true);
         }
+        return count;
     }
 
-    static void CreatePrefab(string modelPath, string targetFolder, bool toolPivot, bool addCollider)
+    private static int CreatePrefab(string modelPath, string targetFolder, bool addCollider)
     {
         GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
-        if (source == null) return;
-
+        if (source == null) return 0;
         string baseName = Path.GetFileNameWithoutExtension(modelPath);
         string prefabPath = targetFolder + "/" + baseName + ".prefab";
-        if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return 0;
 
-        GameObject instance = (GameObject)Object.Instantiate(source);
+        GameObject instance = Object.Instantiate(source);
         instance.name = baseName;
-
-        if (toolPivot)
-        {
-            Bounds bounds = CalculateBounds(instance);
-            instance.transform.position = new Vector3(0f, -bounds.min.y, 0f);
-        }
-
-        Collider[] colliders = instance.GetComponentsInChildren<Collider>(true);
-        foreach (Collider collider in colliders) Object.DestroyImmediate(collider);
-
-        if (addCollider)
-        {
-            Renderer renderer = instance.GetComponentInChildren<Renderer>();
-            if (renderer != null)
-            {
-                CapsuleCollider collider = instance.AddComponent<CapsuleCollider>();
-                Bounds bounds = CalculateBounds(instance);
-                collider.center = bounds.center - instance.transform.position;
-                collider.height = Mathf.Max(bounds.size.y, 0.1f);
-                collider.radius = Mathf.Max(Mathf.Min(bounds.size.x, bounds.size.z) * 0.25f, 0.05f);
-            }
-        }
-
+        RemoveExistingColliders(instance);
+        if (addCollider) AddBoundsCollider(instance, baseName.ToLowerInvariant());
         PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
         Object.DestroyImmediate(instance);
+        return 1;
     }
 
-    static void CreateResourcePrefab(string modelPath, string targetFolder, bool addCollider)
+    private static void RemoveExistingColliders(GameObject root)
     {
-        GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
-        if (source == null) return;
-
-        string baseName = Path.GetFileNameWithoutExtension(modelPath);
-        string prefabPath = targetFolder + "/" + baseName + ".prefab";
-        if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
-
-        GameObject instance = (GameObject)Object.Instantiate(source);
-        instance.name = baseName;
-        Collider[] colliders = instance.GetComponentsInChildren<Collider>(true);
-        foreach (Collider collider in colliders) Object.DestroyImmediate(collider);
-        if (addCollider)
-        {
-            instance.AddComponent<BoxCollider>();
-        }
-        PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
-        Object.DestroyImmediate(instance);
+        foreach (Collider collider in root.GetComponentsInChildren<Collider>(true))
+            Object.DestroyImmediate(collider);
     }
 
-    static Bounds CalculateBounds(GameObject root)
+    private static void AddBoundsCollider(GameObject root, string name)
     {
         Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
-        if (renderers.Length == 0) return new Bounds(root.transform.position, Vector3.zero);
+        if (renderers.Length == 0) return;
         Bounds bounds = renderers[0].bounds;
         foreach (Renderer renderer in renderers) bounds.Encapsulate(renderer.bounds);
-        return bounds;
+
+        if (ContainsAny(name, "tree", "rock", "boulder", "cliff", "bush"))
+        {
+            CapsuleCollider capsule = root.AddComponent<CapsuleCollider>();
+            capsule.center = root.transform.InverseTransformPoint(bounds.center);
+            capsule.height = Mathf.Max(bounds.size.y, 0.25f);
+            capsule.radius = Mathf.Max(Mathf.Min(bounds.size.x, bounds.size.z) * 0.25f, 0.08f);
+        }
+        else
+        {
+            BoxCollider box = root.AddComponent<BoxCollider>();
+            box.center = root.transform.InverseTransformPoint(bounds.center);
+            box.size = bounds.size;
+        }
+    }
+
+    private static bool ContainsAny(string value, params string[] terms)
+    {
+        foreach (string term in terms) if (value.Contains(term)) return true;
+        return false;
     }
 }
 #endif
