@@ -19,7 +19,7 @@ if not defined UNITY_VERSION (
 )
 
 REM Search common Unity Hub installation folders for this exact editor version.
-for /f "usebackq delims=" %%I in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$v='%UNITY_VERSION%'; $roots=@((Join-Path $env:ProgramFiles 'Unity/Hub/Editor'),(Join-Path $env:ProgramFiles 'Unity'),(Join-Path $env:ProgramFiles(x86) 'Unity/Hub/Editor'),'C:/Unity/Hub/Editor','D:/Unity/Hub/Editor','D:/Program Files/Unity/Hub/Editor'); foreach($r in $roots){if(Test-Path $r){$p=Join-Path (Join-Path $r $v) 'Editor/Unity.exe'; if(Test-Path $p){$p; exit}}}"`) do set "UNITY_EXE=%%I"
+for /f "usebackq delims=" %%I in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$v='%UNITY_VERSION%'; $roots=@((Join-Path $env:ProgramFiles 'Unity/Hub/Editor'),(Join-Path $env:ProgramFiles 'Unity'),(Join-Path ${env:ProgramFiles(x86)} 'Unity/Hub/Editor'),'C:/Unity/Hub/Editor','D:/Unity/Hub/Editor','D:/Program Files/Unity/Hub/Editor'); foreach($r in $roots){if(Test-Path $r){$p=Join-Path (Join-Path $r $v) 'Editor/Unity.exe'; if(Test-Path $p){$p; exit}}}"`) do set "UNITY_EXE=%%I"
 
 if not defined UNITY_EXE (
     echo ERRO: Unity %UNITY_VERSION% nao foi encontrado nos caminhos padrao.
