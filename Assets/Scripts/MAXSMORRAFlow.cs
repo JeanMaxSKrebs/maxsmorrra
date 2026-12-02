@@ -116,11 +116,7 @@ public class MAXSMORRAFlow : MonoBehaviour
     {
         string playerName = playerNameField != null ? playerNameField.text.Trim() : "";
         if (string.IsNullOrEmpty(playerName))
-        {
-            if (nameFeedback != null) nameFeedback.text = "Digite seu nome para começar!";
-            if (playerNameField != null) playerNameField.Select();
-            return;
-        }
+            playerName = "Aventureiro";
 
         PlayerPrefs.SetString("MAXSMORRA_PlayerName", playerName);
         PlayerPrefs.Save();

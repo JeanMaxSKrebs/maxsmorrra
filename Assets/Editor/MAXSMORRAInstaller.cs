@@ -31,6 +31,90 @@ public class MAXSMORRAInstaller : EditorWindow
         BuildScenes();
     }
 
+    // Installs generated scenes without modal dialogs so CI/batch APK builds can bootstrap a fresh checkout.
+    public static void InstallForBatch(bool forceRebuild = false)
+    {
+        CreateFolders();
+        CreateRuntimeScript();
+        AssetDatabase.Refresh();
+
+        if (System.Type.GetType("MAXSMORRAFlow, Assembly-CSharp") == null)
+            throw new System.InvalidOperationException(
+                "MAXSMORRAFlow ainda nao foi compilado. Abra o projeto no Unity uma vez, aguarde a compilacao e tente novamente."
+            );
+
+        // BasicScene is the project's actual VR template scene (XR Origin + XR Interaction Manager).
+        string templatePath = "Assets/Scenes/BasicScene.unity";
+        if (!File.Exists(templatePath))
+        {
+            templatePath = AssetDatabase.FindAssets("BasicScene t:Scene")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault();
+        }
+        if (string.IsNullOrEmpty(templatePath))
+            throw new System.IO.FileNotFoundException(
+                "BasicScene do VR Template nao encontrada. Ela contem o XR Origin necessario para o Meta Quest."
+            );
+
+        string gamePath = "Assets/Scenes/02_DungeonBuilder.unity";
+        string introPath = "Assets/Scenes/00_Introduction.unity";
+        string menuPath = "Assets/Scenes/01_MainMenu.unity";
+
+        // Close any old generated scene before backing it up and replacing its asset.
+        EditorSceneManager.OpenScene(templatePath, OpenSceneMode.Single);
+
+        if (forceRebuild)
+        {
+            const string backupFolder = "Assets/Scenes/BackupBeforeXRBuild";
+            if (!AssetDatabase.IsValidFolder(backupFolder))
+                AssetDatabase.CreateFolder("Assets/Scenes", "BackupBeforeXRBuild");
+
+            BackupAndDeleteScene(gamePath, backupFolder);
+            BackupAndDeleteScene(introPath, backupFolder);
+            BackupAndDeleteScene(menuPath, backupFolder);
+        }
+
+        if (!File.Exists(gamePath) && !AssetDatabase.CopyAsset(templatePath, gamePath))
+            throw new System.IO.IOException("Nao foi possivel criar " + gamePath);
+        if (!File.Exists(introPath) && !AssetDatabase.CopyAsset(templatePath, introPath))
+            throw new System.IO.IOException("Nao foi possivel criar " + introPath);
+        if (!File.Exists(menuPath) && !AssetDatabase.CopyAsset(templatePath, menuPath))
+            throw new System.IO.IOException("Nao foi possivel criar " + menuPath);
+
+        AssetDatabase.Refresh();
+        BuildIntroduction(introPath);
+        BuildMenu(menuPath);
+
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(introPath, true),
+            new EditorBuildSettingsScene(menuPath, true),
+            new EditorBuildSettingsScene(gamePath, true)
+        };
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("MAXSMORRA: instalacao automatica sem interface concluida.");
+    }
+
+    static void BackupAndDeleteScene(string scenePath, string backupFolder)
+    {
+        if (!File.Exists(scenePath))
+            return;
+
+        string backupPath = AssetDatabase.GenerateUniqueAssetPath(
+            backupFolder + "/" + Path.GetFileNameWithoutExtension(scenePath) + "_BeforeXRBuild.unity"
+        );
+
+        if (!AssetDatabase.CopyAsset(scenePath, backupPath))
+            throw new System.IO.IOException("Nao foi possivel fazer backup da cena antes da correcao: " + scenePath);
+
+        if (!AssetDatabase.DeleteAsset(scenePath))
+            throw new System.IO.IOException("Nao foi possivel recriar a cena: " + scenePath);
+
+        Debug.Log("MAXSMORRA: cena anterior preservada em " + backupPath);
+    }
+
     static void CreateFolders()
     {
         string[] folders =
@@ -169,15 +253,18 @@ public class MAXSMORRAFlow : MonoBehaviour
 
     static void BuildScenes()
     {
-        string samplePath = AssetDatabase.FindAssets("SampleScene t:Scene")
-            .Select(AssetDatabase.GUIDToAssetPath)
-            .FirstOrDefault();
+        // Use BasicScene, not SampleScene: it contains the XR Origin and XR Interaction Manager.
+        string templatePath = "Assets/Scenes/BasicScene.unity";
+        if (!File.Exists(templatePath))
+            templatePath = AssetDatabase.FindAssets("BasicScene t:Scene")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault();
 
-        if (string.IsNullOrEmpty(samplePath))
+        if (string.IsNullOrEmpty(templatePath))
         {
             EditorUtility.DisplayDialog(
                 "Erro",
-                "Não encontrei SampleScene. Verifique se a cena original do VR Template ainda existe.",
+                "Nao encontrei BasicScene do VR Template, necessaria para o XR Origin.",
                 "OK"
             );
             return;
@@ -188,13 +275,13 @@ public class MAXSMORRAFlow : MonoBehaviour
         string menuPath = "Assets/Scenes/01_MainMenu.unity";
 
         if (!File.Exists(gamePath))
-            AssetDatabase.CopyAsset(samplePath, gamePath);
+            AssetDatabase.CopyAsset(templatePath, gamePath);
 
         if (!File.Exists(introPath))
-            AssetDatabase.CopyAsset(samplePath, introPath);
+            AssetDatabase.CopyAsset(templatePath, introPath);
 
         if (!File.Exists(menuPath))
-            AssetDatabase.CopyAsset(samplePath, menuPath);
+            AssetDatabase.CopyAsset(templatePath, menuPath);
 
         AssetDatabase.Refresh();
 
@@ -216,7 +303,7 @@ public class MAXSMORRAFlow : MonoBehaviour
             "Estrutura criada!\n\n" +
             "00_Introduction: abertura JMAX\n" +
             "01_MainMenu: menu e Como Jogar\n" +
-            "02_DungeonBuilder: cópia da SampleScene com o VR Template\n\n" +
+            "02_DungeonBuilder: cópia da BasicScene com XR Origin e VR Template\n\n" +
             "Confira as imagens e teste as cenas antes de fazer o Build.",
             "Ótimo!"
         );
@@ -429,9 +516,18 @@ public class MAXSMORRAFlow : MonoBehaviour
 
         foreach (GameObject obj in objects)
         {
-            if (obj.name == "IntroductionCanvas" ||
-                obj.name == "MAXSMORRACanvas" ||
-                obj.name == "MAXSMORRA_Manager")
+            // Destroying a generated parent invalidates its children in this snapshot.
+            if (obj == null)
+                continue;
+
+            // Only remove generated roots; never inspect destroyed descendants.
+            if (obj.transform.parent != null)
+                continue;
+
+            string objectName = obj.name;
+            if (objectName == "IntroductionCanvas" ||
+                objectName == "MAXSMORRACanvas" ||
+                objectName == "MAXSMORRA_Manager")
             {
                 Object.DestroyImmediate(obj);
             }
