@@ -243,13 +243,13 @@ public class MAXSMORRAFlow : MonoBehaviour
         string menuPath = "Assets/Scenes/01_MainMenu.unity";
 
         if (!File.Exists(gamePath))
-            AssetDatabase.CopyAsset(samplePath, gamePath);
+            AssetDatabase.CopyAsset(templatePath, gamePath);
 
         if (!File.Exists(introPath))
-            AssetDatabase.CopyAsset(samplePath, introPath);
+            AssetDatabase.CopyAsset(templatePath, introPath);
 
         if (!File.Exists(menuPath))
-            AssetDatabase.CopyAsset(samplePath, menuPath);
+            AssetDatabase.CopyAsset(templatePath, menuPath);
 
         AssetDatabase.Refresh();
 
@@ -271,7 +271,7 @@ public class MAXSMORRAFlow : MonoBehaviour
             "Estrutura criada!\n\n" +
             "00_Introduction: abertura JMAX\n" +
             "01_MainMenu: menu e Como Jogar\n" +
-            "02_DungeonBuilder: cópia da SampleScene com o VR Template\n\n" +
+            "02_DungeonBuilder: cópia da BasicScene com XR Origin e VR Template\n\n" +
             "Confira as imagens e teste as cenas antes de fazer o Build.",
             "Ótimo!"
         );
