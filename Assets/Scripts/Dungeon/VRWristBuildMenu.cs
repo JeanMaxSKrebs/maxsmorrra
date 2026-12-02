@@ -272,7 +272,7 @@ public class VRWristBuildMenu : MonoBehaviour
         if (category == "Itens") return itemName.StartsWith("Ferramenta ", StringComparison.Ordinal);
         if (category == "Armadilhas") return ContainsAny(itemName, "Trap", "Spike", "Saw", "Fire");
         if (category == "Recompensas") return ContainsAny(itemName, "Chest", "Coin", "Gem", "Key", "Loot");
-        return itemName.StartsWith("Dungeon ", StringComparison.Ordinal) || ContainsAny(itemName, "Floor", "Wall", "Door", "Window", "Roof", "Room", "Piso", "Parede", "Porta");
+        return (itemName.StartsWith("Dungeon ", StringComparison.Ordinal) && !ContainsAny(itemName, "Trap", "Spike", "Saw", "Fire", "Chest", "Coin", "Gem", "Key", "Potion", "Loot", "Treasure")) || ContainsAny(itemName, "Floor", "Wall", "Door", "Window", "Roof", "Room", "Piso", "Parede", "Porta", "Janela", "Telhado", "Quarto", "Pilar", "Escada");
     }
 
     bool ContainsAny(string value, params string[] terms)
