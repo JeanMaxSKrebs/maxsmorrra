@@ -32,7 +32,7 @@ public class MAXSMORRAInstaller : EditorWindow
     }
 
     // Installs generated scenes without modal dialogs so CI/batch APK builds can bootstrap a fresh checkout.
-    public static void InstallForBatch()
+    public static void InstallForBatch(bool forceRebuild = false)
     {
         CreateFolders();
         CreateRuntimeScript();
@@ -60,6 +60,17 @@ public class MAXSMORRAInstaller : EditorWindow
         string introPath = "Assets/Scenes/00_Introduction.unity";
         string menuPath = "Assets/Scenes/01_MainMenu.unity";
 
+        if (forceRebuild)
+        {
+            const string backupFolder = "Assets/Scenes/BackupBeforeXRBuild";
+            if (!AssetDatabase.IsValidFolder(backupFolder))
+                AssetDatabase.CreateFolder("Assets/Scenes", "BackupBeforeXRBuild");
+
+            BackupAndDeleteScene(gamePath, backupFolder);
+            BackupAndDeleteScene(introPath, backupFolder);
+            BackupAndDeleteScene(menuPath, backupFolder);
+        }
+
         if (!File.Exists(gamePath) && !AssetDatabase.CopyAsset(templatePath, gamePath))
             throw new System.IO.IOException("Nao foi possivel criar " + gamePath);
         if (!File.Exists(introPath) && !AssetDatabase.CopyAsset(templatePath, introPath))
@@ -81,6 +92,24 @@ public class MAXSMORRAInstaller : EditorWindow
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("MAXSMORRA: instalacao automatica sem interface concluida.");
+    }
+
+    static void BackupAndDeleteScene(string scenePath, string backupFolder)
+    {
+        if (!File.Exists(scenePath))
+            return;
+
+        string backupPath = AssetDatabase.GenerateUniqueAssetPath(
+            backupFolder + "/" + Path.GetFileNameWithoutExtension(scenePath) + "_BeforeXRBuild.unity"
+        );
+
+        if (!AssetDatabase.CopyAsset(scenePath, backupPath))
+            throw new System.IO.IOException("Nao foi possivel fazer backup da cena antes da correcao: " + scenePath);
+
+        if (!AssetDatabase.DeleteAsset(scenePath))
+            throw new System.IO.IOException("Nao foi possivel recriar a cena: " + scenePath);
+
+        Debug.Log("MAXSMORRA: cena anterior preservada em " + backupPath);
     }
 
     static void CreateFolders()
