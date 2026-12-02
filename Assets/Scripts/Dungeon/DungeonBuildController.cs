@@ -1,25 +1,29 @@
 using UnityEngine;
+using UnityEngine.XR;
 
 public class DungeonBuildController : MonoBehaviour
 {
     [SerializeField] DungeonGrid grid;
-    [SerializeField] float maxRayDistance = 8f;
+    [SerializeField] float maxRayDistance = 20f;
 
     DungeonBuildItem selectedItem;
     GameObject preview;
     DungeonPlacementPreview previewVisual;
     float rotationStep;
 
+    public bool HasSelection => selectedItem != null;
+
     public void SelectItem(DungeonBuildItem item)
     {
         CancelPreview();
-        if (item == null) return;
+        if (item == null || item.PreviewPrefab == null) return;
         selectedItem = item;
         preview = Instantiate(item.PreviewPrefab);
         preview.name = item.ItemName + "_Preview";
         previewVisual = preview.GetComponent<DungeonPlacementPreview>();
         if (previewVisual == null) previewVisual = preview.AddComponent<DungeonPlacementPreview>();
-        foreach (Collider collider in preview.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+        foreach (Collider collider in preview.GetComponentsInChildren<Collider>(true))
+            collider.enabled = false;
     }
 
     public void CancelPreview()
@@ -37,36 +41,65 @@ public class DungeonBuildController : MonoBehaviour
 
     public void ConfirmPlacement()
     {
-        if (preview == null || selectedItem == null) return;
+        if (preview == null || selectedItem == null || selectedItem.PreviewPrefab == null) return;
         Vector3 position = preview.transform.position;
-        if (grid != null && !grid.IsValid(position, selectedItem.Footprint, preview.transform.rotation)) return;
-        GameObject placed = Instantiate(selectedItem.gameObject, position, preview.transform.rotation);
+        Quaternion rotation = preview.transform.rotation;
+        if (grid != null && !grid.IsValid(position, selectedItem.Footprint, rotation)) return;
+
+        GameObject placed = Instantiate(selectedItem.PreviewPrefab, position, rotation);
         placed.name = selectedItem.ItemName + "_Placed";
-        placed.tag = "DungeonPlaced";
-        foreach (Collider collider in placed.GetComponentsInChildren<Collider>(true)) collider.enabled = true;
+        if (placed.GetComponent<DungeonPlacedObject>() == null)
+            placed.AddComponent<DungeonPlacedObject>();
+        foreach (Collider collider in placed.GetComponentsInChildren<Collider>(true))
+            collider.enabled = true;
     }
 
     public void RemoveAtCenter()
     {
-        Camera camera = Camera.main;
-        if (camera == null) return;
-        Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        Ray ray = GetAimRay();
         if (!Physics.Raycast(ray, out RaycastHit hit, maxRayDistance)) return;
-        if (hit.collider.CompareTag("DungeonPlaced") || hit.collider.GetComponentInParent<DungeonBuildItem>() != null)
-            Destroy(hit.collider.transform.root.gameObject);
+        DungeonPlacedObject placed = hit.collider.GetComponentInParent<DungeonPlacedObject>();
+        if (placed != null) Destroy(placed.gameObject);
     }
 
     void Update()
     {
         if (preview == null) return;
         preview.transform.rotation = Quaternion.Euler(0f, rotationStep, 0f);
-        Camera camera = Camera.main;
-        if (camera == null) return;
-        Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        if (!Physics.Raycast(ray, out RaycastHit hit, maxRayDistance)) return;
-        Vector3 position = grid != null ? grid.Snap(hit.point) : hit.point;
+
+        Ray ray = GetAimRay();
+        Vector3 target;
+        if (Physics.Raycast(ray, out RaycastHit hit, maxRayDistance))
+        {
+            target = hit.point;
+        }
+        else
+        {
+            Plane ground = new Plane(Vector3.up, Vector3.zero);
+            if (!ground.Raycast(ray, out float distance)) return;
+            target = ray.GetPoint(Mathf.Min(distance, maxRayDistance));
+        }
+
+        Vector3 position = grid != null ? grid.Snap(target) : target;
         preview.transform.position = position;
         bool valid = grid == null || grid.IsValid(position, selectedItem.Footprint, preview.transform.rotation);
         if (previewVisual != null) previewVisual.SetValid(valid);
+    }
+
+    Ray GetAimRay()
+    {
+        InputDevice rightHand = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
+        if (rightHand.isValid &&
+            rightHand.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 localPosition) &&
+            rightHand.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion localRotation))
+        {
+            Transform origin = Camera.main != null ? Camera.main.transform.root : transform;
+            return new Ray(origin.TransformPoint(localPosition), origin.rotation * localRotation * Vector3.forward);
+        }
+
+        Camera camera = Camera.main;
+        return camera != null
+            ? new Ray(camera.transform.position, camera.transform.forward)
+            : new Ray(transform.position + Vector3.up, transform.forward);
     }
 }
