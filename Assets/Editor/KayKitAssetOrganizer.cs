@@ -33,7 +33,9 @@ public static class KayKitAssetOrganizer
             "Assets/Prefabs/Dungeon", "Assets/Prefabs/Dungeon/Structures",
             "Assets/Prefabs/Dungeon/Traps", "Assets/Prefabs/Dungeon/Rewards",
             "Assets/Prefabs/Dungeon/Environment", "Assets/Prefabs/Items",
-            "Assets/Prefabs/Vegetation"
+            "Assets/Prefabs/Vegetation", "Assets/Resources", "Assets/Resources/KayKit",
+            "Assets/Resources/KayKit/Dungeon", "Assets/Resources/KayKit/RPGTools",
+            "Assets/Resources/KayKit/ForestNature"
         };
         foreach (string folder in folders) EnsureFolder(folder);
     }
@@ -61,7 +63,7 @@ public static class KayKitAssetOrganizer
                 target = "Assets/Prefabs/Dungeon/Traps";
             if (ContainsAny(name, "chest", "coin", "gold", "gem", "key", "potion", "loot", "treasure", "reward"))
                 target = "Assets/Prefabs/Dungeon/Rewards";
-            count += CreatePrefab(path, target, true);
+            count += CreatePrefab(path, target, true, "Assets/Resources/KayKit/Dungeon");
         }
         return count;
     }
@@ -74,7 +76,7 @@ public static class KayKitAssetOrganizer
             string path = AssetDatabase.GUIDToAssetPath(guid);
             string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
             if (ContainsAny(name, "texture", "normal", "roughness", "metallic", "atlas")) continue;
-            count += CreatePrefab(path, "Assets/Prefabs/Items", false);
+            count += CreatePrefab(path, "Assets/Prefabs/Items", false, "Assets/Resources/KayKit/RPGTools");
         }
         return count;
     }
@@ -87,24 +89,33 @@ public static class KayKitAssetOrganizer
             string path = AssetDatabase.GUIDToAssetPath(guid);
             string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
             if (ContainsAny(name, "texture", "normal", "roughness", "metallic", "atlas")) continue;
-            count += CreatePrefab(path, "Assets/Prefabs/Vegetation", true);
+            count += CreatePrefab(path, "Assets/Prefabs/Vegetation", true, "Assets/Resources/KayKit/ForestNature");
         }
         return count;
     }
 
-    private static int CreatePrefab(string modelPath, string targetFolder, bool addCollider)
+    private static int CreatePrefab(string modelPath, string targetFolder, bool addCollider, string resourcesFolder)
     {
         GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
         if (source == null) return 0;
         string baseName = Path.GetFileNameWithoutExtension(modelPath);
         string prefabPath = targetFolder + "/" + baseName + ".prefab";
-        if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return 0;
+        string resourcesPath = resourcesFolder + "/" + baseName + ".prefab";
+        GameObject existingPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (existingPrefab != null)
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(resourcesPath) == null)
+                PrefabUtility.SaveAsPrefabAsset(existingPrefab, resourcesPath);
+            return 0;
+        }
 
         GameObject instance = Object.Instantiate(source);
         instance.name = baseName;
         RemoveExistingColliders(instance);
         if (addCollider) AddBoundsCollider(instance, baseName.ToLowerInvariant());
         PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(resourcesPath) == null)
+            PrefabUtility.SaveAsPrefabAsset(instance, resourcesPath);
         Object.DestroyImmediate(instance);
         return 1;
     }
