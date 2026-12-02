@@ -11,6 +11,11 @@ public class DungeonBuildController : MonoBehaviour
     DungeonPlacementPreview previewVisual;
     float rotationStep;
 
+    void Awake()
+    {
+        if (grid == null) grid = GetComponentInChildren<DungeonGrid>();
+    }
+
     public bool HasSelection => selectedItem != null;
 
     public void SelectItem(DungeonBuildItem item)
