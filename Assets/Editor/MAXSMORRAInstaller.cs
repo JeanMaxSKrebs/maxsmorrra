@@ -31,6 +31,54 @@ public class MAXSMORRAInstaller : EditorWindow
         BuildScenes();
     }
 
+    // Installs generated scenes without modal dialogs so CI/batch APK builds can bootstrap a fresh checkout.
+    public static void InstallForBatch()
+    {
+        CreateFolders();
+        CreateRuntimeScript();
+        AssetDatabase.Refresh();
+
+        if (System.Type.GetType("MAXSMORRAFlow, Assembly-CSharp") == null)
+            throw new System.InvalidOperationException(
+                "MAXSMORRAFlow ainda nao foi compilado. Abra o projeto no Unity uma vez, aguarde a compilacao e tente novamente."
+            );
+
+        string samplePath = AssetDatabase.FindAssets("SampleScene t:Scene")
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .FirstOrDefault();
+
+        if (string.IsNullOrEmpty(samplePath))
+            throw new System.IO.FileNotFoundException(
+                "SampleScene nao encontrada. O projeto precisa manter a cena original do VR Template."
+            );
+
+        string gamePath = "Assets/Scenes/02_DungeonBuilder.unity";
+        string introPath = "Assets/Scenes/00_Introduction.unity";
+        string menuPath = "Assets/Scenes/01_MainMenu.unity";
+
+        if (!File.Exists(gamePath) && !AssetDatabase.CopyAsset(samplePath, gamePath))
+            throw new System.IO.IOException("Nao foi possivel criar " + gamePath);
+        if (!File.Exists(introPath) && !AssetDatabase.CopyAsset(samplePath, introPath))
+            throw new System.IO.IOException("Nao foi possivel criar " + introPath);
+        if (!File.Exists(menuPath) && !AssetDatabase.CopyAsset(samplePath, menuPath))
+            throw new System.IO.IOException("Nao foi possivel criar " + menuPath);
+
+        AssetDatabase.Refresh();
+        BuildIntroduction(introPath);
+        BuildMenu(menuPath);
+
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(introPath, true),
+            new EditorBuildSettingsScene(menuPath, true),
+            new EditorBuildSettingsScene(gamePath, true)
+        };
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("MAXSMORRA: instalacao automatica sem interface concluida.");
+    }
+
     static void CreateFolders()
     {
         string[] folders =
