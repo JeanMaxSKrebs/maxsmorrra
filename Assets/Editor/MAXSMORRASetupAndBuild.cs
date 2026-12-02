@@ -71,9 +71,20 @@ public static class MAXSMORRASetupAndBuild
 
     static void PrepareProject()
     {
+        bool missingScene = false;
         foreach (string scenePath in RequiredScenes)
             if (!File.Exists(scenePath))
-                throw new FileNotFoundException("Cena obrigatoria nao encontrada: " + scenePath);
+                missingScene = true;
+
+        if (missingScene)
+        {
+            Debug.LogWarning("MAXSMORRA: cenas ainda nao existem. Criando a partir da SampleScene do VR Template...");
+            MAXSMORRAInstaller.InstallForBatch();
+        }
+
+        foreach (string scenePath in RequiredScenes)
+            if (!File.Exists(scenePath))
+                throw new FileNotFoundException("A cena obrigatoria continua ausente depois da instalacao automatica: " + scenePath);
 
         PrepareMenuScene();
         PrepareGameScene();
@@ -148,8 +159,11 @@ public static class MAXSMORRASetupAndBuild
         EditorUserBuildSettings.buildAppBundle = false;
         EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
+        // Keep the project's configured Android minimum SDK (currently API 34).
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.companyName = "JMAX LTDA";
+        PlayerSettings.productName = "MAXSMORRA";
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.jmaxltda.maxsmorra");
 
         Directory.CreateDirectory("Builds/Android");
         BuildPlayerOptions options = new BuildPlayerOptions
