@@ -189,19 +189,39 @@ public class DungeonBuilderManager : MonoBehaviour
         AddKayKitBuildItems("KayKit/Dungeon", "Dungeon ");
         AddKayKitBuildItems("KayKit/RPGTools", "Ferramenta ");
         AddKayKitBuildItems("KayKit/ForestNature", "Natureza ");
-        string[] structureNames = { "Piso", "Parede", "Pilar", "Escada", "Porta", "Tocha", "Decoracao", "Altar" };
+        string[] structureNames = { "Piso", "Parede", "Pilar", "Escada", "Porta", "Janela", "Telhado", "Quarto", "Tocha", "Decoracao", "Altar" };
+        Vector3[] structureSizes =
+        {
+            new Vector3(2f, 0.15f, 2f),
+            new Vector3(2f, 3f, 0.2f),
+            new Vector3(0.45f, 3f, 0.45f),
+            new Vector3(1.2f, 0.35f, 2f),
+            new Vector3(1f, 2.2f, 0.18f),
+            new Vector3(1.5f, 1.4f, 0.15f),
+            new Vector3(2.2f, 0.25f, 2.2f),
+            new Vector3(3f, 2.8f, 3f),
+            new Vector3(0.2f, 1.2f, 0.2f),
+            new Vector3(0.7f, 0.7f, 0.7f),
+            new Vector3(1.5f, 0.8f, 1.5f)
+        };
         for (int i = 0; i < structureNames.Length; i++)
         {
-            GameObject visual = GameObject.CreatePrimitive(i == 1 ? PrimitiveType.Cube : PrimitiveType.Cylinder);
+            PrimitiveType primitive = i == 2 || i == 8 ? PrimitiveType.Cylinder
+                : i == 9 ? PrimitiveType.Sphere : PrimitiveType.Cube;
+            GameObject visual = GameObject.CreatePrimitive(primitive);
             visual.name = structureNames[i];
             visual.transform.SetParent(transform, false);
+            visual.transform.localScale = structureSizes[i];
             visual.GetComponent<Renderer>().sharedMaterial = NewColorMaterial(i % 2 == 0
                 ? new Color(0.48f, 0.40f, 0.66f)
                 : new Color(0.78f, 0.62f, 0.28f));
-            visual.SetActive(false);
+            Renderer visualRenderer = visual.GetComponent<Renderer>();
+            if (visualRenderer != null) visualRenderer.enabled = false;
+            Collider visualCollider = visual.GetComponent<Collider>();
+            if (visualCollider != null) visualCollider.enabled = false;
 
             DungeonBuildItem item = visual.AddComponent<DungeonBuildItem>();
-            item.SetPublicData(structureNames[i], i == 1 ? new Vector3(2f, 3f, 0.25f) : Vector3.one);
+            item.SetPublicData(structureNames[i], structureSizes[i]);
             buildItems.Add(item);
         }
 
