@@ -60,6 +60,9 @@ public class MAXSMORRAInstaller : EditorWindow
         string introPath = "Assets/Scenes/00_Introduction.unity";
         string menuPath = "Assets/Scenes/01_MainMenu.unity";
 
+        // Close any old generated scene before backing it up and replacing its asset.
+        EditorSceneManager.OpenScene(templatePath, OpenSceneMode.Single);
+
         if (forceRebuild)
         {
             const string backupFolder = "Assets/Scenes/BackupBeforeXRBuild";
