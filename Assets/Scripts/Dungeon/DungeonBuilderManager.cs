@@ -7,6 +7,7 @@ public class DungeonBuilderManager : MonoBehaviour
     DungeonGrid grid;
     DungeonBuildController controller;
     readonly List<DungeonBuildItem> buildItems = new List<DungeonBuildItem>();
+    public List<DungeonBuildItem> BuildItems => buildItems;
     Transform buildItemPanel;
     readonly List<GameObject> categoryButtons = new List<GameObject>();
 
@@ -150,7 +151,7 @@ public class DungeonBuilderManager : MonoBehaviour
             GameObject creature = Instantiate(monster, new Vector3(x, 0f, z), Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), transform);
             creature.name = "MonstroAvulso_M" + i.ToString("D3");
             creature.transform.localScale *= 1.35f;
-            creature.tag = "DungeonPlaced";
+            if (creature.GetComponent<DungeonPlacedObject>() == null) creature.AddComponent<DungeonPlacedObject>();
         }
     }
 
@@ -243,46 +244,10 @@ public class DungeonBuilderManager : MonoBehaviour
 
     void CreateBuildMenu()
     {
-        if (GameObject.Find("DungeonBuildMenu") != null) return;
-        GameObject canvasObject = new GameObject("DungeonBuildMenu", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        VRWorldCanvasUtility.Configure(canvas);
-        RectTransform rect = canvasObject.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(1100f, 620f);
-        rect.localScale = Vector3.one * 0.0012f;
-        rect.position = new Vector3(rect.position.x, Mathf.Max(rect.position.y, 1.5f), rect.position.z);
-
-        Camera camera = Camera.main;
-        if (camera != null)
-        {
-            rect.position = camera.transform.position + camera.transform.forward * 2f + camera.transform.right * -0.8f;
-            rect.rotation = Quaternion.LookRotation(rect.position - camera.transform.position);
-        }
-
-        GameObject panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
-        panel.transform.SetParent(canvasObject.transform, false);
-        RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = Vector2.zero;
-        panelRect.anchorMax = Vector2.one;
-        panelRect.offsetMin = Vector2.zero;
-        panelRect.offsetMax = Vector2.zero;
-        panel.GetComponent<Image>().color = new Color(0.055f, 0.035f, 0.09f, 0.96f);
-        buildItemPanel = panel.transform;
-
-        string mode = PlayerPrefs.GetString("MAXSMORRA_Mode", "Survival");
-        CreateText(panel.transform, mode == "God" ? "MODO DEUS" : "MODO SOBREVIVENCIA", new Vector2(-390f, 260f));
-        CreateButton(panel.transform, "NATUREZA", new Vector2(-390f, 190f), () => SelectCategory("Natureza"));
-        CreateButton(panel.transform, "MONSTROS", new Vector2(-390f, 120f), () => SelectCategory("Monstros"));
-        CreateButton(panel.transform, "ITENS", new Vector2(-390f, 50f), () => SelectCategory("Itens"));
-        CreateButton(panel.transform, "MENU", new Vector2(-390f, -20f), ReturnToMenu);
-
-        RefreshCategoryItems("Natureza");
-
-        CreateButton(panel.transform, "Girar", new Vector2(-300f, -260f), RotatePreview);
-        CreateButton(panel.transform, "Construir", new Vector2(-100f, -260f), ConfirmPreview);
-        CreateButton(panel.transform, "Cancelar", new Vector2(100f, -260f), CancelPreview);
-        CreateButton(panel.transform, "Remover", new Vector2(300f, -260f), RemovePiece);
+        if (GameObject.Find("MAXSMORRA_VRWristMenu") != null) return;
+        GameObject menu = new GameObject("MAXSMORRA_VRWristMenu");
+        VRWristBuildMenu wristMenu = menu.AddComponent<VRWristBuildMenu>();
+        wristMenu.Initialize(this);
     }
 
     void SelectCategory(string category)
