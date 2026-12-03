@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M087_Nightweaver
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M087
+  monsterName: Nightweaver
+  species: "Tecel\xE3o Noturno"
+  description: "Aracn\xEDdeo alto que tece fios escuros em padr\xF5es de destino."
+  element: Sombrio
+  biome: "C\xE2mara das Sombras"
+  rarity: "\xC9pica"
+  level: 1
+  health: 187
+  attack: 40
+  defense: 25
+  speed: 27
+  experience: 268
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Teia Fatal
+  - "N\xF3s de Penumbra"
+  passiveAbility: Destino Escuro
+  preferredDungeon: "C\xE2mara da Linha"
+  preferredHabitat: Ravinas lunares
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

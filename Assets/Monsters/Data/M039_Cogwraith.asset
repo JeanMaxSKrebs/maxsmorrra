@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M039_Cogwraith
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M039
+  monsterName: Cogwraith
+  species: Vigia Mecanimal
+  description: "Estrutura mec\xE2nica org\xE2nica com engrenagem central e garras rebatidas."
+  element: Metal
+  biome: Oficina Fantasma
+  rarity: Rara
+  level: 1
+  health: 162
+  attack: 24
+  defense: 28
+  speed: 6
+  experience: 120
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Garra de Engrenagem
+  - Pulso Laminado
+  passiveAbility: "Mec\xE2nica Persistente"
+  preferredDungeon: Oficina Espectral
+  preferredHabitat: "Instala\xE7\xF5es abandonadas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

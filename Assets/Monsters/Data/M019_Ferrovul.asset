@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M019_Ferrovul
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M019
+  monsterName: Ferrovul
+  species: Artropode Industrial
+  description: "M\xE1quina org\xE2nica blindada com pin\xE7as feitas de sucata viva."
+  element: Metal
+  biome: "Fundi\xE7\xE3o Abandonada"
+  rarity: Incomum
+  level: 1
+  health: 142
+  attack: 24
+  defense: 20
+  speed: 9
+  experience: 80
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Prensa Ferrugem
+  - "Pin\xE7a Magnetica"
+  passiveAbility: Blindagem Modular
+  preferredDungeon: "Fundi\xE7\xE3o Eterna"
+  preferredHabitat: Industriais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

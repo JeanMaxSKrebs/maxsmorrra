@@ -2,6 +2,7 @@
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Build;
 using UnityEngine;
 
 public static class MAXSMORRABuild
@@ -9,6 +10,7 @@ public static class MAXSMORRABuild
     [MenuItem("MAXSMORRRA/Build/Windows EXE")]
     public static void BuildWindows()
     {
+        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
         Build(BuildTarget.StandaloneWindows64, BuildTargetGroup.Standalone, "Builds/Windows/MAXSMORRA.exe");
     }
 
@@ -18,7 +20,7 @@ public static class MAXSMORRABuild
         EditorUserBuildSettings.androidBuildSystem = AndroidBuildSystem.Gradle;
         EditorUserBuildSettings.buildAppBundle = false;
         EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.Mono2x);
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
         Build(BuildTarget.Android, BuildTargetGroup.Android, "Builds/Android/MAXSMORRA.apk");
     }
@@ -37,6 +39,13 @@ public static class MAXSMORRABuild
         EditorBuildSettings.scenes = System.Array.ConvertAll(existingScenes, scene => new EditorBuildSettingsScene(scene, true));
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
         EditorUserBuildSettings.SwitchActiveBuildTarget(group, target);
+
+        if (target == BuildTarget.Android)
+        {
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.Mono2x);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
+        }
 
         BuildReport report = BuildPipeline.BuildPlayer(existingScenes, outputPath, target == BuildTarget.Android ? BuildTarget.Android : BuildTarget.StandaloneWindows64, BuildOptions.None);
         if (report.summary.result == BuildResult.Succeeded)

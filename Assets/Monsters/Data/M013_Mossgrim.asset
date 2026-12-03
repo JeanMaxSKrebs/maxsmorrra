@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M013_Mossgrim
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M013
+  monsterName: Mossgrim
+  species: "Tit\xE3 Musgoso"
+  description: Coletor lento coberto por musgos vivos e cogumelos luminescentes.
+  element: Natureza
+  biome: Pantano Verde
+  rarity: Incomum
+  level: 1
+  health: 150
+  attack: 13
+  defense: 22
+  speed: 6
+  experience: 74
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Nuvem de Esporos
+  - "Abra\xE7o Musgoso"
+  passiveAbility: Solo Vivo
+  preferredDungeon: "P\xE2ntano Sussurrante"
+  preferredHabitat: Brejos
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M051_Embermaw
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M051
+  monsterName: Embermaw
+  species: Crocodiliano de Magma
+  description: "Crocodilo preto com mand\xEDbula dupla e magma solidificado nas costas."
+  element: Fogo
+  biome: "Fossas Magm\xE1ticas"
+  rarity: "\xC9pica"
+  level: 1
+  health: 176
+  attack: 32
+  defense: 24
+  speed: 9
+  experience: 164
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Mand\xEDbula Magm\xE1tica"
+  - Jato de Cratera
+  passiveAbility: "Pele Vulc\xE2nica"
+  preferredDungeon: Forja Abissal
+  preferredHabitat: "Fossas vulc\xE2nicas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

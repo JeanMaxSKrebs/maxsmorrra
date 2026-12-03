@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M092_Glacieraptor
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M092
+  monsterName: Glacieraptor
+  species: Raptor Glacial
+  description: "Predador veloz com l\xE2minas de gelo preso a cada articula\xE7\xE3o."
+  element: Gelo
+  biome: Serra Congelada
+  rarity: "\xC9pica"
+  level: 1
+  health: 196
+  attack: 42
+  defense: 27
+  speed: 33
+  experience: 292
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Garra de Serra
+  - Salto Congelante
+  passiveAbility: "Frio Din\xE2mico"
+  preferredDungeon: Serra Cortante
+  preferredHabitat: Montanhas geladas
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

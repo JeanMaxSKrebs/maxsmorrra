@@ -10,6 +10,20 @@ public class DungeonBuildItem : MonoBehaviour
     public Vector3 Footprint => footprint;
     public GameObject PreviewPrefab => previewPrefab != null ? previewPrefab : gameObject;
 
+    public void SetPublicData(string name, Vector3 size)
+    {
+        itemName = name;
+        footprint = size;
+        previewPrefab = gameObject;
+    }
+
+    public void SetPublicData(string name, Vector3 size, GameObject preview)
+    {
+        itemName = name;
+        footprint = size;
+        previewPrefab = preview;
+    }
+
     [ContextMenu("Use Stone Color")]
     public void SetStoneTag()
     {

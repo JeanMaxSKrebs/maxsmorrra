@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M001_Brumar
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M001
+  monsterName: Brumar
+  species: Golem Nebuloso
+  description: "Guarda de pedra envolto em n\xE9voa fria."
+  element: Gelo
+  biome: Caverna Glacial
+  rarity: Comum
+  level: 1
+  health: 120
+  attack: 14
+  defense: 18
+  speed: 7
+  experience: 42
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Nevoeiro
+  - "Impacto G\xE9lido"
+  passiveAbility: Pele Fria
+  preferredDungeon: Cripta do Norte
+  preferredHabitat: Cavernas
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

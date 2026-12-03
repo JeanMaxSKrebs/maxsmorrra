@@ -30,9 +30,7 @@
         "M027",
         "M028",
         "M029",
-        "M030"
-    ],
-    "pendingIds": [
+        "M030",
         "M031",
         "M032",
         "M033",
@@ -63,6 +61,19 @@
         "M058",
         "M059",
         "M060",
+        "M091",
+        "M092",
+        "M093",
+        "M094",
+        "M095",
+        "M096",
+        "M097",
+        "M098",
+        "M099",
+        "M100",
+        "M101"
+    ],
+    "pendingIds": [
         "M061",
         "M062",
         "M063",
@@ -92,7 +103,9 @@
         "M087",
         "M088",
         "M089",
-        "M090",
+        "M090"
+    ],
+    "currentBatch": [
         "M091",
         "M092",
         "M093",
@@ -105,25 +118,12 @@
         "M100",
         "M101"
     ],
-    "currentBatch": [
-        "M021",
-        "M022",
-        "M023",
-        "M024",
-        "M025",
-        "M026",
-        "M027",
-        "M028",
-        "M029",
-        "M030"
-    ],
-    "nextPendingId": "M031",
+    "nextPendingId": "M061",
     "completedMonsterCreation": false,
-    "referenceStatus": "Nenhum spritesheet, PNG, JPG, TGA, BMP, WEBP, PSD, ASE ou ASEPRITE confirmado no workspace. M001-M030 usam designs 3D originais.",
-    "status": "Lotes M001-M030 concluídos; M031-M101 pendentes.",
+    "referenceStatus": "Nenhum spritesheet, PNG, JPG, TGA, BMP, WEBP, PSD, ASE ou ASEPRITE confirmado no workspace. M001-M101 usam designs 3D originais sem evolucoes inferidas.",
+    "status": "Lotes M061-M101 em progresso; M091-M101 gerado.",
     "pendingIssues": [
-        "Confirmar spritesheets/referencias visuais externas antes de definir evolucoes.",
-        "Criar lote M031-M040.",
-        "Criar lote M041-M050."
+        "Confirmar referencias visuais externas antes de definir evolucoes.",
+        "Validar prefabs e continuar o proximo lote pendente."
     ]
 }

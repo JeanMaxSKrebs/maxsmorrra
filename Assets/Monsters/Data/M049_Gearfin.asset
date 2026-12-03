@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M049_Gearfin
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M049
+  monsterName: Gearfin
+  species: "Peixe Mec\xE2nico"
+  description: "Peixe blindado com h\xE9lice lateral e escamas intercambi\xE1veis."
+  element: Metal
+  biome: Represa Industrial
+  rarity: Rara
+  level: 1
+  health: 146
+  attack: 26
+  defense: 27
+  speed: 12
+  experience: 134
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Mordida Ferramental
+  - "H\xE9lice Cortante"
+  passiveAbility: "Flutua\xE7\xE3o Modular"
+  preferredDungeon: Represa Defunta
+  preferredHabitat: Canais industriais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

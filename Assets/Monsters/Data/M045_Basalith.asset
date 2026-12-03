@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M045_Basalith
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M045
+  monsterName: Basalith
+  species: "Golem Bas\xE1ltico"
+  description: Colosso achatado formado por placas negras com fissuras minerais.
+  element: Terra
+  biome: "Planalto Bas\xE1ltico"
+  rarity: "\xC9pica"
+  level: 1
+  health: 178
+  attack: 27
+  defense: 29
+  speed: 6
+  experience: 155
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Muralha Bas\xE1ltica"
+  - "Fratura S\xEDsmica"
+  passiveAbility: Densidade Mineral
+  preferredDungeon: Cantera de Obsidiana
+  preferredHabitat: "Planaltos vulc\xE2nicos"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

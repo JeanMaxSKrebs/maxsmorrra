@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M046_Shellwave
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M046
+  monsterName: Shellwave
+  species: "Tartaruga das Mar\xE9s"
+  description: "Tartaruga enorme com h\xE9lice \xF3ssea que gira sobre a carapa\xE7a."
+  element: Agua
+  biome: "Arquip\xE9lago Azul"
+  rarity: Incomum
+  level: 1
+  health: 168
+  attack: 21
+  defense: 25
+  speed: 9
+  experience: 115
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Onda H\xE9lice"
+  - "Encarapa\xE7ada"
+  passiveAbility: Correnteza Amiga
+  preferredDungeon: "Laguna Girat\xF3ria"
+  preferredHabitat: "Ilhas oce\xE2nicas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

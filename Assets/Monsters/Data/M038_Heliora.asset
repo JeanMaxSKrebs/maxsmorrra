@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M038_Heliora
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M038
+  monsterName: Heliora
+  species: Lagartixa Aurora
+  description: "Lagarto \xE1gil cuja crista captura luz em fragmentos cintilantes."
+  element: Luz
+  biome: Arco da Aurora
+  rarity: Rara
+  level: 1
+  health: 110
+  attack: 26
+  defense: 16
+  speed: 22
+  experience: 116
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Crista Prism\xE1tica"
+  - Arrasto Luminoso
+  passiveAbility: "Refra\xE7\xE3o Solar"
+  preferredDungeon: Caverna Irisada
+  preferredHabitat: Rochedos iluminados
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

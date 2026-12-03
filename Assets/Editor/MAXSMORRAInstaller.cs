@@ -307,7 +307,7 @@ public class MAXSMORRAFlow : MonoBehaviour
         Camera cam = Camera.main;
 
         if (cam == null)
-            cam = Object.FindFirstObjectByType<Camera>();
+            cam = Object.FindAnyObjectByType<Camera>();
 
         if (cam != null)
         {
@@ -405,7 +405,7 @@ public class MAXSMORRAFlow : MonoBehaviour
         Text text = textObj.GetComponent<Text>();
         text.text = buttonName;
         text.alignment = TextAnchor.MiddleCenter;
-        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         text.fontSize = 24;
         text.color = Color.white;
     }
@@ -424,7 +424,7 @@ public class MAXSMORRAFlow : MonoBehaviour
     static void RemoveGeneratedObjects()
     {
         GameObject[] objects = Object.FindObjectsByType<GameObject>(
-            FindObjectsSortMode.None
+            FindObjectsInactive.Exclude
         );
 
         foreach (GameObject obj in objects)

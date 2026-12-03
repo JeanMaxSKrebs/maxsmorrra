@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M073_Rootwatch
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M073
+  monsterName: Rootwatch
+  species: Sentinela Enraizada
+  description: "Totem vivo que anda sobre ra\xEDzes largas e observa em quatro faces."
+  element: Natureza
+  biome: Bosque dos Totens
+  rarity: "\xC9pica"
+  level: 1
+  health: 202
+  attack: 27
+  defense: 34
+  speed: 8
+  experience: 232
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Quatro Faces
+  - Raiz Sentinela
+  passiveAbility: "Terreno Pr\xF3spero"
+  preferredDungeon: Bosque Escrito
+  preferredHabitat: Florestas antigas
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

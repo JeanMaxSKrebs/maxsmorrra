@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M040_Nyxvault
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M040
+  monsterName: Nyxvault
+  species: Cofre Dimensional
+  description: "Entidade c\xFAbica flutuante cuja face possui um vazio e uma chave astral."
+  element: Arcano
+  biome: Arquivo Rift
+  rarity: "\xC9pica"
+  level: 1
+  health: 123
+  attack: 32
+  defense: 17
+  speed: 19
+  experience: 152
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Chave Dimensional
+  - "Cofre On\xEDrico"
+  passiveAbility: Fecho Estelar
+  preferredDungeon: Arquivo Infinito
+  preferredHabitat: Fendas dimensionais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

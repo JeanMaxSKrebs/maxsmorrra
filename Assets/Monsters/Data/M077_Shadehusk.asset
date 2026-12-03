@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M077_Shadehusk
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M077
+  monsterName: Shadehusk
+  species: Casca Sombria
+  description: "Inseto vazado cuja carapa\xE7a recolhe silhuetas passageiras."
+  element: Sombrio
+  biome: "F\xE1brica Noturna"
+  rarity: Rara
+  level: 1
+  health: 170
+  attack: 34
+  defense: 26
+  speed: 22
+  experience: 214
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Casca Colecionadora
+  - Corte Silencioso
+  passiveAbility: Silhueta Rouba
+  preferredDungeon: Usina da Noite
+  preferredHabitat: Zonas industriais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

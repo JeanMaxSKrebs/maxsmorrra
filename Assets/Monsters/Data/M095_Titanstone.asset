@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M095_Titanstone
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M095
+  monsterName: Titanstone
+  species: "Colosso P\xE9treo"
+  description: Gigante antigo feito de placas continentais empilhadas.
+  element: Terra
+  biome: Morro Titanico
+  rarity: "Lend\xE1ria"
+  level: 1
+  health: 246
+  attack: 41
+  defense: 43
+  speed: 10
+  experience: 330
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Passo Continental
+  - "Manto P\xE9treo"
+  passiveAbility: Peso da Terra
+  preferredDungeon: "Sala do Tit\xE3"
+  preferredHabitat: Montanhas profundas
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

@@ -24,10 +24,19 @@ public class MAXSMORRAFlow : MonoBehaviour
 
     void SetupButtons()
     {
+        ConfigureCurrentCanvas();
         AddButton("JOGAR", PlayGame);
+        AddButton("MODO DEUS", PlayGodMode);
+        AddButton("MODO SOBREVIVENCIA", PlaySurvivalMode);
         AddButton("COMO JOGAR", ShowInstructions);
         AddButton("VOLTAR", BackToMenu);
         AddButton("SAIR", QuitGame);
+    }
+
+    void ConfigureCurrentCanvas()
+    {
+        Canvas canvas = GameObject.Find("MAXSMORRA_Menu_Canvas")?.GetComponent<Canvas>();
+        VRWorldCanvasUtility.Configure(canvas);
     }
 
     void AddButton(string buttonName, UnityEngine.Events.UnityAction action)
@@ -40,7 +49,25 @@ public class MAXSMORRAFlow : MonoBehaviour
         button.onClick.AddListener(action);
     }
 
-    public void PlayGame() => SceneManager.LoadScene(gameScene);
+    public void PlayGame()
+    {
+        PlayerPrefs.SetString("MAXSMORRA_Mode", "Survival");
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void PlayGodMode()
+    {
+        PlayerPrefs.SetString("MAXSMORRA_Mode", "God");
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void PlaySurvivalMode()
+    {
+        PlayerPrefs.SetString("MAXSMORRA_Mode", "Survival");
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(gameScene);
+    }
 
     public void ShowInstructions()
     {

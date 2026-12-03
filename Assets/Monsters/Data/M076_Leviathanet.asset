@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M076_Leviathanet
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M076
+  monsterName: Leviathanet
+  species: "Pequeno Leviat\xE3"
+  description: "Ser mar\xEDtimo compacto com tr\xEAs barbatanas de rede e boca luminosa."
+  element: Agua
+  biome: Abismo Azul
+  rarity: "\xC9pica"
+  level: 1
+  health: 198
+  attack: 36
+  defense: 27
+  speed: 17
+  experience: 238
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Rede Profunda
+  - Rugido da Fossa
+  passiveAbility: "Press\xE3o Abissal"
+  preferredDungeon: Fossa Azul
+  preferredHabitat: "Abismo oce\xE2nico"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M091_Pyrebison
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M091
+  monsterName: Pyrebison
+  species: "Bis\xE3o de Brasas"
+  description: "Bis\xE3o massivo com nuvem de fuma\xE7a presa entre seus dois chifres."
+  element: Fogo
+  biome: "Estepe Vulc\xE2nica"
+  rarity: "\xC9pica"
+  level: 1
+  health: 224
+  attack: 39
+  defense: 38
+  speed: 13
+  experience: 286
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Brabeza Vulc\xE2nica"
+  - Chifre Fumegante
+  passiveAbility: Pele em Brasas
+  preferredDungeon: Estepe da Forja
+  preferredHabitat: "Plan\xEDcies vulc\xE2nicas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M042_Frostbite
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M042
+  monsterName: Frostbite
+  species: Urso Congelante
+  description: Urso robusto coberto por gelo compacto e fios de geada branca.
+  element: Gelo
+  biome: "Ba\xEDa Glacial"
+  rarity: "\xC9pica"
+  level: 1
+  health: 172
+  attack: 25
+  defense: 26
+  speed: 8
+  experience: 150
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Abra\xE7o de Geada"
+  - "Rugido \xC1rtico"
+  passiveAbility: "Bolha G\xE9lida"
+  preferredDungeon: "Ba\xEDa dos Ossos Gelados"
+  preferredHabitat: Litorais polares
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

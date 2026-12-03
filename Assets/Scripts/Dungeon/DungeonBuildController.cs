@@ -17,6 +17,7 @@ public class DungeonBuildController : MonoBehaviour
         selectedItem = item;
         preview = Instantiate(item.PreviewPrefab);
         preview.name = item.ItemName + "_Preview";
+        preview.SetActive(true);
         previewVisual = preview.GetComponent<DungeonPlacementPreview>();
         if (previewVisual == null) previewVisual = preview.AddComponent<DungeonPlacementPreview>();
         foreach (Collider collider in preview.GetComponentsInChildren<Collider>(true)) collider.enabled = false;

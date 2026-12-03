@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M081_Lavacrab
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M081
+  monsterName: Lavacrab
+  species: Caranguejo de Caldeira
+  description: "Crust\xE1ceo lento com concha aquecida e quatro pin\xE7as em oposi\xE7\xE3o."
+  element: Fogo
+  biome: Caldeira Azul
+  rarity: "\xC9pica"
+  level: 1
+  health: 205
+  attack: 36
+  defense: 35
+  speed: 10
+  experience: 250
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Pin\xE7a Caldeira"
+  - "Mar\xE9 de Brasa"
+  passiveAbility: Concha Quente
+  preferredDungeon: "N\xFAcleo Azul"
+  preferredHabitat: Caldeiras minerais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

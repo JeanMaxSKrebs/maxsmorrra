@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M069_Tinkerclaw
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M069
+  monsterName: Tinkerclaw
+  species: Caranguejo Automatizado
+  description: "Crust\xE1ceo mec\xE2nico com pin\xE7as intercambi\xE1veis e olhos de sensor."
+  element: Metal
+  biome: "Porto Mec\xE2nico"
+  rarity: Rara
+  level: 1
+  health: 169
+  attack: 30
+  defense: 28
+  speed: 14
+  experience: 200
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Pin\xE7a Intercambi\xE1vel"
+  - "Bloqueio Mec\xE2nico"
+  passiveAbility: "Manuten\xE7\xE3o Ativa"
+  preferredDungeon: "Oficina da Mar\xE9"
+  preferredHabitat: Portos industriais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

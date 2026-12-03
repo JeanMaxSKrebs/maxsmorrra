@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M002_Pyrrik
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M002
+  monsterName: Pyrrik
+  species: "Lagarto Vulc\xE2nico"
+  description: Pequeno predador coberto por placas incandescentes.
+  element: Fogo
+  biome: "Montanha Vulc\xE2nica"
+  rarity: Comum
+  level: 1
+  health: 105
+  attack: 19
+  defense: 10
+  speed: 12
+  experience: 48
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Cauterizar
+  - Cauda Incandescente
+  passiveAbility: Temperatura Alta
+  preferredDungeon: Fornalha Vermelha
+  preferredHabitat: Lava
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

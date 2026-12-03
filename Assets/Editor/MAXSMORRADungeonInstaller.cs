@@ -76,6 +76,7 @@ public static class MAXSMORRADungeonInstaller
         GameObject canvasObject = new GameObject("MAXSMORRA_Menu_Canvas", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
         Canvas canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
+        VRWorldCanvasUtility.Configure(canvas);
         RectTransform rect = canvasObject.GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(900f, 520f);
         rect.localScale = Vector3.one * 0.0015f;
@@ -94,9 +95,35 @@ public static class MAXSMORRADungeonInstaller
         panelRect.offsetMax = Vector2.zero;
         panel.GetComponent<UnityEngine.UI.Image>().color = new Color(0.07f, 0.055f, 0.12f, 0.96f);
 
-        CreateMenuButton(panel.transform, "JOGAR", new Vector2(0f, -70f));
-        CreateMenuButton(panel.transform, "COMO JOGAR", new Vector2(0f, -150f));
-        CreateMenuButton(panel.transform, "SAIR", new Vector2(0f, -230f));
+        CreateMenuButton(panel.transform, "MODO DEUS", new Vector2(0f, 10f));
+        CreateMenuButton(panel.transform, "MODO SOBREVIVENCIA", new Vector2(0f, -70f));
+        CreateMenuButton(panel.transform, "JOGAR", new Vector2(0f, -150f));
+        CreateMenuButton(panel.transform, "COMO JOGAR", new Vector2(0f, -230f));
+        CreateMenuButton(panel.transform, "SAIR", new Vector2(0f, -310f));
+
+        GameObject instructions = new GameObject("ComoJogarVisual", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        instructions.transform.SetParent(canvasObject.transform, false);
+        RectTransform instructionsRect = instructions.GetComponent<RectTransform>();
+        instructionsRect.anchorMin = Vector2.zero;
+        instructionsRect.anchorMax = Vector2.one;
+        instructionsRect.offsetMin = Vector2.zero;
+        instructionsRect.offsetMax = Vector2.zero;
+        instructions.GetComponent<UnityEngine.UI.Image>().color = new Color(0.055f, 0.045f, 0.08f, 0.98f);
+
+        GameObject instructionsText = new GameObject("Texto", typeof(RectTransform), typeof(UnityEngine.UI.Text));
+        instructionsText.transform.SetParent(instructions.transform, false);
+        RectTransform instructionsTextRect = instructionsText.GetComponent<RectTransform>();
+        instructionsTextRect.anchorMin = Vector2.zero;
+        instructionsTextRect.anchorMax = Vector2.one;
+        instructionsTextRect.offsetMin = new Vector2(60f, 80f);
+        instructionsTextRect.offsetMax = new Vector2(-60f, -60f);
+        UnityEngine.UI.Text text = instructionsText.GetComponent<UnityEngine.UI.Text>();
+        text.text = "MODO DEUS: construa livremente.\nMODO SOBREVIVENCIA: explore e administre recursos.\nUse o controle ou pinch para apontar e selecionar.";
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.fontSize = 30;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.color = Color.white;
+        instructions.SetActive(false);
 
         GameObject manager = new GameObject("MAXSMORRA_Manager");
         manager.AddComponent<MAXSMORRAFlow>();

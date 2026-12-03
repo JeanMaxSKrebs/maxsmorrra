@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M066_Brineeel
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M066
+  monsterName: Brineeel
+  species: Enguia Salina
+  description: "Enguia alongada com n\xF3s el\xE9tricos naturais e escamas transparentes."
+  element: Agua
+  biome: Estreito Salino
+  rarity: Rara
+  level: 1
+  health: 155
+  attack: 30
+  defense: 20
+  speed: 27
+  experience: 198
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "N\xF3 Salino"
+  - "Encaracolada Oce\xE2nica"
+  passiveAbility: Membrana Salina
+  preferredDungeon: Estreito Silencioso
+  preferredHabitat: "Canal oce\xE2nico"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

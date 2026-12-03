@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M060_Nullwyrm
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M060
+  monsterName: Nullwyrm
+  species: Serpente do Vazio
+  description: "Serpente plana e transl\xFAcida cercada por an\xE9is que distorcem sua forma."
+  element: Arcano
+  biome: Rift Central
+  rarity: "\xC9pica"
+  level: 1
+  health: 154
+  attack: 37
+  defense: 19
+  speed: 23
+  experience: 180
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Anel de Nulidade
+  - Dobra de Serpente
+  passiveAbility: Fase Incerta
+  preferredDungeon: "Po\xE7o Sem Eixo"
+  preferredHabitat: Fendas dimensionais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

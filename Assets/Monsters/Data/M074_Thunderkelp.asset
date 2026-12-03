@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M074_Thunderkelp
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M074
+  monsterName: Thunderkelp
+  species: Alga Tempestuosa
+  description: "Col\xF4nia aqu\xE1tica que conduz raios entre l\xE2minas flutuantes."
+  element: Eletrico
+  biome: Mar de Trovoadas
+  rarity: Rara
+  level: 1
+  health: 167
+  attack: 32
+  defense: 24
+  speed: 20
+  experience: 210
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Rede Condutora
+  - "Mar\xE9 El\xE9trica"
+  passiveAbility: "Amarra El\xE9trica"
+  preferredDungeon: "Ba\xEDa Trovejante"
+  preferredHabitat: Oceanos tempestuosos
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

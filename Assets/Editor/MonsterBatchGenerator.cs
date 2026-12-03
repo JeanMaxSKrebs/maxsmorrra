@@ -66,6 +66,41 @@ public static class MonsterBatchGenerator
         public List<string> pendingIssues = new List<string>();
     }
 
+    [MenuItem("MAXSMORRRA/Gerar Monstros M091-M101")]
+    public static void GenerateBatchM091M101()
+    {
+        GenerateBatchRange(BuildSpecsM091M101(), 91, 101, "M091-M101", false);
+    }
+
+    [MenuItem("MAXSMORRRA/Gerar Monstros M081-M090")]
+    public static void GenerateBatchM081M090()
+    {
+        GenerateBatchRange(BuildSpecsM081M090(), 81, 90, "M081-M090", false);
+    }
+
+    [MenuItem("MAXSMORRRA/Gerar Monstros M071-M080")]
+    public static void GenerateBatchM071M080()
+    {
+        GenerateBatchRange(BuildSpecsM071M080(), 71, 80, "M071-M080", false);
+    }
+
+    [MenuItem("MAXSMORRRA/Gerar Monstros M061-M070")]
+    public static void GenerateBatchM061M070()
+    {
+        GenerateBatchRange(BuildSpecsM061M070(), 61, 70, "M061-M070", true);
+    }
+
+    private static void GenerateBatchRange(MonsterSpec[] specs, int firstId, int lastId, string batchName, bool markFullyCreated)
+    {
+        EnsureFolders();
+        foreach (var spec in specs) GenerateMonster(spec);
+        WriteCatalogM061M101(specs, firstId, lastId);
+        WriteProgressM061M101(specs, firstId, lastId, batchName, markFullyCreated);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("[MAXSMORRRA] " + batchName + " gerado: " + specs.Length + " modelos 3D distintos, prefabs, materiais, dados, colliders e animacao procedural.");
+    }
+
     [MenuItem("MAXSMORRRA/Gerar Monstros M051-M060")]
     public static void GenerateBatchM051M060()
     {
@@ -147,6 +182,75 @@ public static class MonsterBatchGenerator
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("[MAXSMORRA] Lote M001-M010 gerado: 10 modelos 3D, prefabs, dados e animação procedural.");
+    }
+
+    private static MonsterSpec[] BuildSpecsM061M070()
+    {
+        return new MonsterSpec[]
+        {
+            new MonsterSpec { id="M061", name="Ashmantis", species="Louva-a-lava", description="Predador vigilante com lâminas de cinza presa às patas.", element="Fogo", biome="Campos Incandescentes", rarity="Rara", health=164, attack=31, defense=22, speed=16, experience=188, abilities=new[]{"Lâmina de Cinza","Salto da Fornalha"}, passive="Calor Persistente", dungeon="Fornalha Oca", habitat="Campos vulcânicos", primary=Hex("712D1B"), secondary=Hex("FF7A00") },
+            new MonsterSpec { id="M062", name="Permafawn", species="Cervo Criostático", description="Cervo juvenil com galhos encapsulados em cristais permanentes.", element="Gelo", biome="Tundra da Aurora", rarity="Rara", health=157, attack=24, defense=25, speed=18, experience=184, abilities=new[]{"Galho Esfria","Galope de Gelo"}, passive="Passos Nevados", dungeon="Vale Branco", habitat="Tundra polar", primary=Hex("75A9C8"), secondary=Hex("EAFBFF") },
+            new MonsterSpec { id="M063", name="Sporestag", species="Cervo Micelial", description="Quadrúpede coberto por esporos que amadurecem em ritmos próprios.", element="Natureza", biome="Cárcere Verde", rarity="Épica", health=181, attack=25, defense=29, speed=13, experience=205, abilities=new[]{"Gálea de Esporos","Passo Germinal"}, passive="Rede Viva", dungeon="Jardim Subterrâneo", habitat="Floresta micelial", primary=Hex("397A50"), secondary=Hex("B5E48C") },
+            new MonsterSpec { id="M064", name="Ionmoth", species="Mariposa Iônica", description="Inseto noturno cujas asas armazenam carga em padrões visíveis.", element="Eletrico", biome="Falha Tempestuosa", rarity="Rara", health=142, attack=33, defense=17, speed=26, experience=196, abilities=new[]{"Alas Condutoras","Pulso Iônico"}, passive="Carga Noturna", dungeon="Ninho Atmosférico", habitat="Penhascos elétricos", primary=Hex("284B63"), secondary=Hex("FFE66D") },
+            new MonsterSpec { id="M065", name="Obsidrill", species="Broca Obsidiana", description="Escavador cilíndrico com broca central e patas de rocha negra.", element="Terra", biome="Abismo Mineral", rarity="Rara", health=174, attack=28, defense=31, speed=9, experience=190, abilities=new[]{"Broca Sísmica","Escudo Lítico"}, passive="Perfuração Estável", dungeon="Galeria Negra", habitat="Minas profundas", primary=Hex("302B2A"), secondary=Hex("A5A58D") },
+            new MonsterSpec { id="M066", name="Brineeel", species="Enguia Salina", description="Enguia alongada com nós elétricos naturais e escamas transparentes.", element="Agua", biome="Estreito Salino", rarity="Rara", health=155, attack=30, defense=20, speed=27, experience=198, abilities=new[]{"Nó Salino","Encaracolada Oceânica"}, passive="Membrana Salina", dungeon="Estreito Silencioso", habitat="Canal oceânico", primary=Hex("176B87"), secondary=Hex("78D5E3") },
+            new MonsterSpec { id="M067", name="Gloombat", species="Morcego Penumbroso", description="Morçe gO compacto com membranas divididas em mapas de sombras.", element="Sombrio", biome="Gruta Eclipse", rarity="Épica", health=148, attack=35, defense=18, speed=29, experience=218, abilities=new[]{"Eco Eclipse","Dobra de Asas"}, passive="Eco Silencioso", dungeon="Gruta sem Eco", habitat="Cavernas lunares", primary=Hex("241B2F"), secondary=Hex("9D79BC") },
+            new MonsterSpec { id="M068", name="Aurelleaf", species="Folha Solar", description="Inseto vegetal que abre seis placas solares ao se alimentar de luz.", element="Luz", biome="Jardim do Sol", rarity="Rara", health=151, attack=29, defense=21, speed=25, experience=192, abilities=new[]{"Folha Fotônica","Dispersão Solar"}, passive="Fotosíntese Cura", dungeon="Serra Dourada", habitat="Campos iluminados", primary=Hex("9C6B30"), secondary=Hex("FFE45E") },
+            new MonsterSpec { id="M069", name="Tinkerclaw", species="Caranguejo Automatizado", description="Crustáceo mecânico com pinças intercambiáveis e olhos de sensor.", element="Metal", biome="Porto Mecânico", rarity="Rara", health=169, attack=30, defense=28, speed=14, experience=200, abilities=new[]{"Pinça Intercambiável","Bloqueio Mecânico"}, passive="Manutenção Ativa", dungeon="Oficina da Maré", habitat="Portos industriais", primary=Hex("536878"), secondary=Hex("F4D35E") },
+            new MonsterSpec { id="M070", name="Mirrormage", species="Feiticeiro Reflexivo", description="Entidade prismática que multiplica sua silhueta em planos distantes.", element="Arcano", biome="Salão dos Espelhos", rarity="Épica", health=159, attack=38, defense=19, speed=24, experience=224, abilities=new[]{"Reflexo Rift","Espelho Fugaz"}, passive="Pluralidade", dungeon="Galeria Infinita", habitat="Planos reflexivos", primary=Hex("372772"), secondary=Hex("62DDF5") }
+        };
+    }
+
+    private static MonsterSpec[] BuildSpecsM071M080()
+    {
+        return new MonsterSpec[]
+        {
+            new MonsterSpec { id="M071", name="Cinderhorn", species="Rinoceronte de Cinza", description="Baluarte quadrúpede com chifre oco que expele vapor negro.", element="Fogo", biome="Cratera Cinzenta", rarity="Épica", health=194, attack=34, defense=32, speed=11, experience=228, abilities=new[]{"Chifre Calcinado","Muro de Cinza"}, passive="Casca Térmica", dungeon="Cratera Adormecida", habitat="Erupções antigas", primary=Hex("5F3427"), secondary=Hex("E06C38") },
+            new MonsterSpec { id="M072", name="Polaris", species="Raposa Polar", description="Raposa de três caudas coberta por constelações geladas.", element="Gelo", biome="Aurora Polar", rarity="Rara", health=153, attack=29, defense=20, speed=28, experience=206, abilities=new[]{"Três Caudas","Nevasca Estelar"}, passive="Rastro Boreal", dungeon="Cúpula Polar", habitat="Campos glaciais", primary=Hex("559CAD"), secondary=Hex("D9EDF7") },
+            new MonsterSpec { id="M073", name="Rootwatch", species="Sentinela Enraizada", description="Totem vivo que anda sobre raízes largas e observa em quatro faces.", element="Natureza", biome="Bosque dos Totens", rarity="Épica", health=202, attack=27, defense=34, speed=8, experience=232, abilities=new[]{"Quatro Faces","Raiz Sentinela"}, passive="Terreno Próspero", dungeon="Bosque Escrito", habitat="Florestas antigas", primary=Hex("4D6A50"), secondary=Hex("9AE66E") },
+            new MonsterSpec { id="M074", name="Thunderkelp", species="Alga Tempestuosa", description="Colônia aquática que conduz raios entre lâminas flutuantes.", element="Eletrico", biome="Mar de Trovoadas", rarity="Rara", health=167, attack=32, defense=24, speed=20, experience=210, abilities=new[]{"Rede Condutora","Maré Elétrica"}, passive="Amarra Elétrica", dungeon="Baía Trovejante", habitat="Oceanos tempestuosos", primary=Hex("315B7D"), secondary=Hex("FDE74C") },
+            new MonsterSpec { id="M075", name="Pebblord", species="Monarca Seixo", description="Pequeno soberano de pedras empilhadas que muda de centro ao andar.", element="Terra", biome="Colina dos Seixos", rarity="Incomum", health=178, attack=25, defense=30, speed=12, experience=201, abilities=new[]{"Coroa Pétrea","Rolamento Régio"}, passive="Centro de Massa", dungeon="Trono da Colina", habitat="Campos rochosos", primary=Hex("7A6C5D"), secondary=Hex("CAB69B") },
+            new MonsterSpec { id="M076", name="Leviathanet", species="Pequeno Leviatã", description="Ser marítimo compacto com três barbatanas de rede e boca luminosa.", element="Agua", biome="Abismo Azul", rarity="Épica", health=198, attack=36, defense=27, speed=17, experience=238, abilities=new[]{"Rede Profunda","Rugido da Fossa"}, passive="Pressão Abissal", dungeon="Fossa Azul", habitat="Abismo oceânico", primary=Hex("164E70"), secondary=Hex("5BC0EB") },
+            new MonsterSpec { id="M077", name="Shadehusk", species="Casca Sombria", description="Inseto vazado cuja carapaça recolhe silhuetas passageiras.", element="Sombrio", biome="Fábrica Noturna", rarity="Rara", health=170, attack=34, defense=26, speed=22, experience=214, abilities=new[]{"Casca Colecionadora","Corte Silencioso"}, passive="Silhueta Rouba", dungeon="Usina da Noite", habitat="Zonas industriais", primary=Hex("30233A"), secondary=Hex("B388EB") },
+            new MonsterSpec { id="M078", name="Lanternwing", species="Cigarra Radiante", description="Cigarra alta com lanternas anexadas às asas e pulso musical.", element="Luz", biome="Vale das Lanternas", rarity="Rara", health=162, attack=31, defense=23, speed=24, experience=212, abilities=new[]{"Canto Luminoso","Lanterna Espiral"}, passive="Pulso Harmônico", dungeon="Vale Sonoro", habitat="Vales iluminados", primary=Hex("D2A24C"), secondary=Hex("FFF1A8") },
+            new MonsterSpec { id="M079", name="Alloyant", species="Formiga Liga", description="Formiga gigante feita de liga modular com antenas de sensor.", element="Metal", biome="Ninho Industrial", rarity="Rara", health=185, attack=33, defense=33, speed=16, experience=220, abilities=new[]{"Mandíbula Liga","Coluna Modular"}, passive="Liga Reativa", dungeon="Colônia Férrea", habitat="Subsolos industriais", primary=Hex("59636A"), secondary=Hex("C8BFC7") },
+            new MonsterSpec { id="M080", name="Oracube", species="Cubo Oracular", description="Artefato cúbico suspenso que revela caminhos em seis faces móveis.", element="Arcano", biome="Biblioteca Rift", rarity="Épica", health=176, attack=39, defense=24, speed=21, experience=244, abilities=new[]{"Profecia Cúbica","Face Alternada"}, passive="Seis Respostas", dungeon="Biblioteca Sem Saída", habitat="Arquivos rift", primary=Hex("251A55"), secondary=Hex("72EFDD") }
+        };
+    }
+
+    private static MonsterSpec[] BuildSpecsM081M090()
+    {
+        return new MonsterSpec[]
+        {
+            new MonsterSpec { id="M081", name="Lavacrab", species="Caranguejo de Caldeira", description="Crustáceo lento com concha aquecida e quatro pinças em oposição.", element="Fogo", biome="Caldeira Azul", rarity="Épica", health=205, attack=36, defense=35, speed=10, experience=250, abilities=new[]{"Pinça Caldeira","Maré de Brasa"}, passive="Concha Quente", dungeon="Núcleo Azul", habitat="Caldeiras minerais", primary=Hex("7A2E2E"), secondary=Hex("FF9F1C") },
+            new MonsterSpec { id="M082", name="Snowmantle", species="Mamute Nevado", description="Mamute compacto protegido por mantos que guardam calor interno.", element="Gelo", biome="Estepes Brancas", rarity="Épica", health=214, attack=30, defense=37, speed=9, experience=256, abilities=new[]{"Manto Nevada","Gelo de Marfim"}, passive="Núcleo Térmico", dungeon="Estepa Congelada", habitat="Estepes polares", primary=Hex("6B8E9E"), secondary=Hex("E7F4F8") },
+            new MonsterSpec { id="M083", name="Vinewyrm", species="Serpente Cipoidal", description="Serpente formada por cipós grossos com fruto defensivo na nuca.", element="Natureza", biome="Mangue Vivo", rarity="Rara", health=190, attack=32, defense=29, speed=19, experience=242, abilities=new[]{"Nó Cipó","Fruto Defensor"}, passive="Brota ao Mover", dungeon="Mangue Entrelaçado", habitat="Manguezais antigos", primary=Hex("365C46"), secondary=Hex("A7D46F") },
+            new MonsterSpec { id="M084", name="Staticjack", species="Coelho Estático", description="Pequeno corredor com orelhas metálicas que acumulam cargas sucessivas.", element="Eletrico", biome="Campo Condutor", rarity="Rara", health=174, attack=37, defense=21, speed=31, experience=248, abilities=new[]{"Galope Volt","Orelha Rastreadora"}, passive="Carga em Sequência", dungeon="Campo de Antenas", habitat="Pradarias elétricas", primary=Hex("355070"), secondary=Hex("FFD166") },
+            new MonsterSpec { id="M085", name="Crystalisk", species="Lagarto Cristalino", description="Lagarto serrilhado com espinha dorsal formada por cristais dobráveis.", element="Terra", biome="Caverna Prisma", rarity="Épica", health=201, attack=34, defense=36, speed=15, experience=260, abilities=new[]{"Espinha Prisma","Refração Petrificada"}, passive="Cristal Reativo", dungeon="Caverna Prisma", habitat="Cristais profundos", primary=Hex("6D597A"), secondary=Hex("BFD7EA") },
+            new MonsterSpec { id="M086", name="Tidehound", species="Cão das Marés", description="Cão aquático cuja juba forma curvas contínuas como uma correnteza.", element="Agua", biome="Ilhas Rotatórias", rarity="Rara", health=193, attack=35, defense=28, speed=26, experience=246, abilities=new[]{"Juba de Corrente","Investida Ebb"}, passive="Nado Reverso", dungeon="Ilha Giratória", habitat="Arquipélagos", primary=Hex("1D6A84"), secondary=Hex("83C5BE") },
+            new MonsterSpec { id="M087", name="Nightweaver", species="Tecelão Noturno", description="Aracnídeo alto que tece fios escuros em padrões de destino.", element="Sombrio", biome="Câmara das Sombras", rarity="Épica", health=187, attack=40, defense=25, speed=27, experience=268, abilities=new[]{"Teia Fatal","Nós de Penumbra"}, passive="Destino Escuro", dungeon="Câmara da Linha", habitat="Ravinas lunares", primary=Hex("291C36"), secondary=Hex("C77DFF") },
+            new MonsterSpec { id="M088", name="Dawndeer", species="Cervo da Aurora", description="Cervo gracioso com galhos de luz que crescem ao nascer do dia.", element="Luz", biome="Campo do Amanhecer", rarity="Rara", health=181, attack=36, defense=26, speed=30, experience=252, abilities=new[]{"Galope Aurora","Galhos Radiantes"}, passive="Primeira Luz", dungeon="Portal do Leste", habitat="Campos altos", primary=Hex("D6A84B"), secondary=Hex("FFF3B0") },
+            new MonsterSpec { id="M089", name="Ironmammoth", species="Mamute Mecânico", description="Mamute blindado com pistões nas pernas e presas de aço oco.", element="Metal", biome="Savana de Sucata", rarity="Épica", health=218, attack=38, defense=39, speed=12, experience=264, abilities=new[]{"Investida Pistão","Presa Magnética"}, passive="Blindagem Modular", dungeon="Fábrica da Savana", habitat="Ruínas industriais", primary=Hex("4A4E69"), secondary=Hex("F4D35E") },
+            new MonsterSpec { id="M090", name="Dreamneedle", species="Espinho Onírico", description="Criatura de agulha flutuante que costura pequenas fissuras reais.", element="Arcano", biome="Ateliê do Sonho", rarity="Épica", health=184, attack=41, defense=27, speed=28, experience=272, abilities=new[]{"Ponto Dimensional","Fio Onírico"}, passive="Costura do Sono", dungeon="Ateliê Sem Tempo", habitat="Sonhos limítrofes", primary=Hex("322A64"), secondary=Hex("64DFDF") }
+        };
+    }
+
+    private static MonsterSpec[] BuildSpecsM091M101()
+    {
+        return new MonsterSpec[]
+        {
+            new MonsterSpec { id="M091", name="Pyrebison", species="Bisão de Brasas", description="Bisão massivo com nuvem de fumaça presa entre seus dois chifres.", element="Fogo", biome="Estepe Vulcânica", rarity="Épica", health=224, attack=39, defense=38, speed=13, experience=286, abilities=new[]{"Brabeza Vulcânica","Chifre Fumegante"}, passive="Pele em Brasas", dungeon="Estepe da Forja", habitat="Planícies vulcânicas", primary=Hex("6A1B18"), secondary=Hex("FF8C42") },
+            new MonsterSpec { id="M092", name="Glacieraptor", species="Raptor Glacial", description="Predador veloz com lâminas de gelo preso a cada articulação.", element="Gelo", biome="Serra Congelada", rarity="Épica", health=196, attack=42, defense=27, speed=33, experience=292, abilities=new[]{"Garra de Serra","Salto Congelante"}, passive="Frio Dinâmico", dungeon="Serra Cortante", habitat="Montanhas geladas", primary=Hex("4A86A8"), secondary=Hex("D8F3FF") },
+            new MonsterSpec { id="M093", name="Thornking", species="Rei Espinhoso", description="Quimera vegetal coroada por espinhos largos e frutos defensivos.", element="Natureza", biome="Trono Selvagem", rarity="Lendária", health=232, attack=40, defense=40, speed=14, experience=318, abilities=new[]{"Coroa Espinhosa","Lei das Raízes"}, passive="Realeza Verde", dungeon="Trono da Selva", habitat="Selvas primárias", primary=Hex("31572C"), secondary=Hex("A2D729") },
+            new MonsterSpec { id="M094", name="Voltwyvern", species="Wyvern Condutor", description="Wyvern aerodinâmico com placa central que transforma vento em carga.", element="Eletrico", biome="Ninho Elétrico", rarity="Lendária", health=207, attack=45, defense=29, speed=35, experience=324, abilities=new[]{"Asa Condutora","Placa Tempestuosa"}, passive="Aerogerador", dungeon="Ninho da Tempestade", habitat="Altitudes elétricas", primary=Hex("2D4F73"), secondary=Hex("F7E642") },
+            new MonsterSpec { id="M095", name="Titanstone", species="Colosso Pétreo", description="Gigante antigo feito de placas continentais empilhadas.", element="Terra", biome="Morro Titanico", rarity="Lendária", health=246, attack=41, defense=43, speed=10, experience=330, abilities=new[]{"Passo Continental","Manto Pétreo"}, passive="Peso da Terra", dungeon="Sala do Titã", habitat="Montanhas profundas", primary=Hex("62564D"), secondary=Hex("BDB7A7") },
+            new MonsterSpec { id="M096", name="Trenchmaw", species="Predador da Fossa", description="Predador marinho de mandíbula segmentada que vive em pressão extrema.", element="Agua", biome="Fossa Final", rarity="Lendária", health=238, attack=46, defense=35, speed=27, experience=336, abilities=new[]{"Mandíbula Pressão","Explosão Abissal"}, passive="Presente do Abismo", dungeon="Fossa Eterna", habitat="Oceanos extremos", primary=Hex("123F5A"), secondary=Hex("48CAE4") },
+            new MonsterSpec { id="M097", name="Eclipsex", species="Quimera do Eclipse", description="Predador angular que existe parcialmente fora do último raio de luz.", element="Sombrio", biome="Eclipse Perfeito", rarity="Lendária", health=219, attack=48, defense=31, speed=32, experience=342, abilities=new[]{"Mordida Eclipse","Fase Sem Luz"}, passive="Ponto de Sombra", dungeon="Catacumba Eclipse", habitat="Zonas eclipsadas", primary=Hex("1C1626"), secondary=Hex("7B2CBF") },
+            new MonsterSpec { id="M098", name="Helionyx", species="Serafim Solar", description="Entidade alada formada por um núcleo dourado e asas prismáticas.", element="Luz", biome="Núcleo Dourado", rarity="Lendária", health=220, attack=44, defense=33, speed=34, experience=346, abilities=new[]{"Hálito Helionyx","Aurora Dividida"}, passive="Núcleo Dourado", dungeon="Templo do Sol Negro", habitat="Picos celestes", primary=Hex("C49A20"), secondary=Hex("FFF7AD") },
+            new MonsterSpec { id="M099", name="Omegaunit", species="Sentinela Ômega", description="Máquina final de múltiplos braços construída para manter um selo industrial.", element="Metal", biome="Fortaleza Ômega", rarity="Lendária", health=250, attack=43, defense=42, speed=18, experience=352, abilities=new[]{"Protocolo Ômega","Braço de Selo"}, passive="Reinicialização", dungeon="Fortaleza Central", habitat="Instalações finais", primary=Hex("3F4850"), secondary=Hex("D6A75A") },
+            new MonsterSpec { id="M100", name="Abyssalman", species="Arquimago do Abismo", description="Mago encapuzado cercado por páginas de vazio e uma coroa gravitacional.", element="Arcano", biome="Abyssus Rift", rarity="Lendária", health=230, attack=49, defense=34, speed=30, experience=360, abilities=new[]{"Leitura do Vazio","Coroa Gravítica"}, passive="Página Aberta", dungeon="Biblioteca do Abismo", habitat="Fendas finais", primary=Hex("17144B"), secondary=Hex("00F5D4") },
+            new MonsterSpec { id="M101", name="Worldroot", species="Guardião do Eixo", description="Colosso vivo que entrelaça raiz, pedra, mar, fogo e céu em um único núcleo.", element="Equilibrio", biome="Eixo Primevo", rarity="Mítica", health=260, attack=50, defense=45, speed=22, experience=400, abilities=new[]{"Raiz do Mundo","Eixo Elemental"}, passive="Ordem Primeva", dungeon="Núcleo do Mundo", habitat="Todos os biomas", primary=Hex("4C5B3B"), secondary=Hex("F4D35E") }
+        };
     }
 
     private static void EnsureFolders()
@@ -629,7 +733,253 @@ public static class MonsterBatchGenerator
                 for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "SegmentoVazio", root, new Vector3(i*0.16f,0.92f,-0.14f-i*0.05f), new Vector3(0.15f,0.42f,0.15f), spec.secondary, Quaternion.Euler(0,0,i*12));
                 CreateMaterialPart(PrimitiveType.Cylinder, "AnelNulidade", root, new Vector3(0,1.28f,0.02f), new Vector3(0.52f,0.025f,0.52f), spec.secondary, Quaternion.Euler(72,0,0));
                 break;
+            case "M061":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "LaminaCinza", root, new Vector3(i*0.52f,0.78f,0.30f), new Vector3(0.10f,0.52f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*44));
+                break;
+            case "M062":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "GalhoCriostatico", root, new Vector3(i*0.25f,1.76f,0.02f), new Vector3(0.10f,0.40f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*26));
+                break;
+            case "M063":
+                CreateMaterialPart(PrimitiveType.Sphere, "GaleaMicelial", root, new Vector3(0,1.74f,-0.02f), new Vector3(0.32f,0.18f,0.32f), spec.secondary);
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "HasteEsporica", root, new Vector3(i*0.38f,1.36f,-0.20f), new Vector3(0.10f,0.34f,0.10f), spec.secondary, Quaternion.Euler(10,i*12,0));
+                break;
+            case "M064":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "AsaIonica", root, new Vector3(i*0.58f,1.12f,-0.02f), new Vector3(0.14f,0.50f,0.06f), spec.secondary, Quaternion.Euler(0,0,i*32));
+                break;
+            case "M065":
+                CreateMaterialPart(PrimitiveType.Cylinder, "BrocaObsidiana", root, new Vector3(0,0.82f,0.48f), new Vector3(0.20f,0.48f,0.20f), spec.secondary, Quaternion.Euler(72,0,0));
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "PataBroca", root, new Vector3(i*0.46f,0.36f,0.08f), new Vector3(0.16f,0.38f,0.16f), spec.secondary);
+                break;
+            case "M066":
+                for (int i=-2;i<=2;i++) CreateMaterialPart(PrimitiveType.Capsule, "SegmentoSalino", root, new Vector3(i*0.14f,0.76f,-0.42f-i*0.04f), new Vector3(0.11f,0.34f,0.11f), spec.secondary, Quaternion.Euler(50,i*10,0));
+                break;
+            case "M067":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "MembranaMorcego", root, new Vector3(i*0.62f,1.05f,-0.02f), new Vector3(0.18f,0.56f,0.06f), spec.secondary, Quaternion.Euler(0,0,i*38));
+                break;
+            case "M068":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "PlacaFoliar", root, new Vector3(i*0.28f,1.18f,-0.02f), new Vector3(0.12f,0.44f,0.08f), spec.secondary, Quaternion.Euler(0,0,i*16));
+                break;
+            case "M069":
+                for (int i=-1;i<=1;i+=2) {
+                    CreateMaterialPart(PrimitiveType.Cube, "PinçaAutomata", root, new Vector3(i*0.52f,0.74f,0.34f), new Vector3(0.28f,0.13f,0.38f), spec.secondary, Quaternion.Euler(0,0,i*20));
+                    CreateMaterialPart(PrimitiveType.Capsule, "SensorPinça", root, new Vector3(i*0.22f,1.68f,0.02f), new Vector3(0.06f,0.28f,0.06f), spec.secondary, Quaternion.Euler(0,0,i*18));
+                }
+                break;
+            case "M070":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "EspelhoRift", root, new Vector3(i*0.46f,1.05f,-0.16f), new Vector3(0.32f,0.52f,0.08f), spec.secondary, Quaternion.Euler(0,0,i*18));
+                break;
+            case "M071":
+                CreateMaterialPart(PrimitiveType.Capsule, "ChifreCalcinado", root, new Vector3(0,1.66f,0.28f), new Vector3(0.16f,0.58f,0.16f), spec.secondary, Quaternion.Euler(38,0,0));
+                break;
+            case "M072":
+                for (int i=-1;i<=1;i++) CreateMaterialPart(PrimitiveType.Capsule, "CaudaPolar", root, new Vector3(i*0.22f,0.68f,-0.54f), new Vector3(0.12f,0.48f,0.12f), spec.secondary, Quaternion.Euler(68,i*12,0));
+                break;
+            case "M073":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "FaceTotem", root, new Vector3(i*0.36f,1.20f,0.02f), new Vector3(0.30f,0.54f,0.26f), spec.secondary);
+                break;
+            case "M074":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "LaminaKelp", root, new Vector3(i*0.18f,1.12f,-0.20f), new Vector3(0.10f,0.50f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*18));
+                break;
+            case "M075":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Sphere, "CoroaSeixo", root, new Vector3(i*0.12f,1.76f,0.02f), new Vector3(0.16f,0.16f,0.16f), spec.secondary);
+                break;
+            case "M076":
+                CreateMaterialPart(PrimitiveType.Capsule, "CorpoLeviatã", root, new Vector3(0,1.02f,-0.04f), new Vector3(0.68f,0.28f,0.54f), spec.secondary, Quaternion.Euler(70,0,0));
+                break;
+            case "M077":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "PernaCasca", root, new Vector3(i*0.48f,0.58f,0.10f), new Vector3(0.10f,0.46f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*34));
+                break;
+            case "M078":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "LanternaAsa", root, new Vector3(i*0.58f,1.10f,-0.02f), new Vector3(0.14f,0.52f,0.08f), spec.secondary, Quaternion.Euler(0,0,i*30));
+                break;
+            case "M079":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "MandibulaLiga", root, new Vector3(i*0.30f,1.18f,0.36f), new Vector3(0.12f,0.38f,0.12f), spec.secondary, Quaternion.Euler(20,0,i*-12));
+                break;
+            case "M080":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "FaceOraculo", root, new Vector3(i*0.42f,1.06f,0.02f), new Vector3(0.34f,0.34f,0.34f), spec.secondary, Quaternion.Euler(0,i*18,0));
+                break;
+            case "M081":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "PinçaCaldeira", root, new Vector3(i*0.56f,0.74f,0.34f), new Vector3(0.32f,0.16f,0.40f), spec.secondary, Quaternion.Euler(0,0,i*26));
+                break;
+            case "M082":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "PresaNevada", root, new Vector3(i*0.24f,1.18f,0.42f), new Vector3(0.10f,0.42f,0.10f), spec.secondary, Quaternion.Euler(24,0,i*-10));
+                break;
+            case "M083":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "NoCipo", root, new Vector3(i*0.16f,0.82f,-0.44f-i*0.03f), new Vector3(0.12f,0.38f,0.12f), spec.secondary, Quaternion.Euler(60,i*10,0));
+                break;
+            case "M084":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "OrelhaEstatica", root, new Vector3(i*0.20f,1.76f,0.02f), new Vector3(0.10f,0.46f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*14));
+                break;
+            case "M085":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "CristalDorsal", root, new Vector3(i*0.16f,1.34f,-0.20f), new Vector3(0.13f,0.40f,0.13f), spec.secondary, Quaternion.Euler(12,i*10,0));
+                break;
+            case "M086":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "JubaTidal", root, new Vector3(i*0.30f,1.34f,-0.18f), new Vector3(0.16f,0.44f,0.16f), spec.secondary, Quaternion.Euler(0,0,i*22));
+                break;
+            case "M087":
+                for (int i=-1;i<=1;i+=2) {
+                    CreateMaterialPart(PrimitiveType.Capsule, "PernaTecelã", root, new Vector3(i*0.50f,0.58f,0.12f), new Vector3(0.10f,0.46f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*38));
+                    CreateMaterialPart(PrimitiveType.Capsule, "PernaTecelã", root, new Vector3(i*0.44f,0.58f,-0.30f), new Vector3(0.10f,0.46f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*-38));
+                }
+                break;
+            case "M088":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "GalhoAurora", root, new Vector3(i*0.24f,1.76f,0.02f), new Vector3(0.10f,0.42f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*24));
+                break;
+            case "M089":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "PresaPistao", root, new Vector3(i*0.30f,1.16f,0.42f), new Vector3(0.12f,0.48f,0.12f), spec.secondary, Quaternion.Euler(24,0,i*-10));
+                break;
+            case "M090":
+                CreateMaterialPart(PrimitiveType.Capsule, "AgulhaOnirica", root, new Vector3(0,1.16f,0.20f), new Vector3(0.08f,0.68f,0.08f), spec.secondary, Quaternion.Euler(22,0,0));
+                break;
+            case "M091":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "ChifreBisao", root, new Vector3(i*0.30f,1.62f,0.12f), new Vector3(0.14f,0.48f,0.14f), spec.secondary, Quaternion.Euler(0,0,i*22));
+                break;
+            case "M092":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "GarraGlacial", root, new Vector3(i*0.48f,0.42f,0.18f), new Vector3(0.10f,0.44f,0.10f), spec.secondary, Quaternion.Euler(0,0,i*28));
+                break;
+            case "M093":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "EspinhoReal", root, new Vector3(i*0.18f,1.56f,-0.10f), new Vector3(0.12f,0.44f,0.12f), spec.secondary, Quaternion.Euler(-12,i*12,0));
+                break;
+            case "M094":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "AsaWyvern", root, new Vector3(i*0.66f,1.14f,-0.04f), new Vector3(0.16f,0.58f,0.08f), spec.secondary, Quaternion.Euler(0,0,i*34));
+                break;
+            case "M095":
+                CreateMaterialPart(PrimitiveType.Cube, "MantoTitanico", root, new Vector3(0,1.10f,-0.20f), new Vector3(0.86f,0.62f,0.38f), spec.secondary);
+                break;
+            case "M096":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "MandibulaFossa", root, new Vector3(i*0.24f,1.12f,0.44f), new Vector3(0.30f,0.16f,0.34f), spec.secondary, Quaternion.Euler(0,0,i*10));
+                break;
+            case "M097":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "BracoEclipse", root, new Vector3(i*0.52f,0.78f,0.10f), new Vector3(0.12f,0.52f,0.12f), spec.secondary, Quaternion.Euler(0,0,i*40));
+                break;
+            case "M098":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "AsaHelionyx", root, new Vector3(i*0.64f,1.12f,-0.02f), new Vector3(0.14f,0.64f,0.08f), spec.secondary, Quaternion.Euler(0,0,i*32));
+                break;
+            case "M099":
+                for (int i=-2;i<=2;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "BracoOmega", root, new Vector3(i*0.30f,0.82f,0.12f), new Vector3(0.12f,0.48f,0.12f), spec.secondary, Quaternion.Euler(0,0,i*18));
+                break;
+            case "M100":
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Cube, "PaginaVazio", root, new Vector3(i*0.42f,1.04f,-0.16f), new Vector3(0.34f,0.48f,0.06f), spec.secondary, Quaternion.Euler(0,0,i*16));
+                break;
+            case "M101":
+                CreateMaterialPart(PrimitiveType.Cylinder, "NucleoMundial", root, new Vector3(0,1.20f,-0.10f), new Vector3(0.52f,0.18f,0.52f), spec.secondary, Quaternion.Euler(70,0,0));
+                for (int i=-1;i<=1;i+=2) CreateMaterialPart(PrimitiveType.Capsule, "RaizMundial", root, new Vector3(i*0.48f,0.38f,0.12f), new Vector3(0.16f,0.46f,0.16f), spec.secondary, Quaternion.Euler(0,0,i*26));
+                break;
         }
+    }
+
+    private static void WriteCatalogM061M101(MonsterSpec[] generatedSpecs, int firstId, int lastId)
+    {
+        var catalog = new CatalogFile { totalPlanned = 101 };
+        var lookup = new Dictionary<string, MonsterSpec>();
+        foreach (var spec in generatedSpecs) lookup[spec.id] = spec;
+
+        for (int i = 1; i <= 101; i++)
+        {
+            string id = "M" + i.ToString("D3");
+            string name = GetExistingOrNewMonsterName(id);
+            bool completed = i <= 60 && GetExistingOrNewMonsterName(id) != "" || i >= firstId && i <= lastId && lookup.ContainsKey(id);
+            string prefab = completed ? "Assets/Monsters/Prefabs/" + id + "_" + name + ".prefab" : "";
+            string data = completed ? "Assets/Monsters/Data/" + id + "_" + name + ".asset" : "";
+
+            if (completed && i >= firstId && i <= lastId)
+            {
+                string expectedPrefab = "Assets/Monsters/Prefabs/" + id + "_" + lookup[id].name + ".prefab";
+                string expectedData = "Assets/Monsters/Data/" + id + "_" + lookup[id].name + ".asset";
+                completed = AssetDatabase.LoadAssetAtPath<GameObject>(expectedPrefab) != null && AssetDatabase.LoadAssetAtPath<MonsterData>(expectedData) != null;
+                name = lookup[id].name;
+                prefab = completed ? expectedPrefab : "";
+                data = completed ? expectedData : "";
+            }
+
+            catalog.monsters.Add(new CatalogEntry
+            {
+                monsterId = id,
+                monsterName = completed ? name : "",
+                status = completed ? "completed" : "pending",
+                prefab = prefab,
+                data = data,
+                evolutionTarget = ""
+            });
+        }
+        File.WriteAllText(MonsterRoot + "/Data/MonsterCatalog.json", JsonUtility.ToJson(catalog, true));
+    }
+
+    private static void WriteProgressM061M101(MonsterSpec[] specs, int firstId, int lastId, string batchName, bool markFullyCreated)
+    {
+        var progress = new ProgressFile
+        {
+            totalPlanned = 101,
+            completedMonsterCreation = false,
+            referenceStatus = "Nenhum spritesheet, PNG, JPG, TGA, BMP, WEBP, PSD, ASE ou ASEPRITE confirmado no workspace. M001-M101 usam designs 3D originais sem evolucoes inferidas.",
+            status = "Lotes M061-M101 em progresso; " + batchName + " gerado."
+        };
+
+        for (int i = 1; i <= 101; i++)
+        {
+            string id = "M" + i.ToString("D3");
+            bool completed = i <= 60 && GetExistingOrNewMonsterName(id) != "";
+            if (!completed && i >= firstId && i <= lastId)
+            {
+                var spec = Array.Find(specs, item => item.id == id);
+                if (spec != null)
+                {
+                    string prefab = "Assets/Monsters/Prefabs/" + id + "_" + spec.name + ".prefab";
+                    string data = "Assets/Monsters/Data/" + id + "_" + spec.name + ".asset";
+                    completed = AssetDatabase.LoadAssetAtPath<GameObject>(prefab) != null && AssetDatabase.LoadAssetAtPath<MonsterData>(data) != null;
+                }
+            }
+            if (completed) progress.completedIds.Add(id); else progress.pendingIds.Add(id);
+        }
+
+        progress.nextPendingId = progress.pendingIds.Count > 0 ? progress.pendingIds[0] : "";
+        progress.completedMonsterCreation = progress.pendingIds.Count == 0;
+        progress.currentBatch.AddRange(Array.ConvertAll(specs, spec => spec.id));
+        progress.pendingIssues.Add("Confirmar referencias visuais externas antes de definir evolucoes.");
+        progress.pendingIssues.Add(markFullyCreated ? "Criar lote M071-M080." : "Validar prefabs e continuar o proximo lote pendente.");
+
+        for (int start = 1; start <= 101; start += 10)
+        {
+            int end = start == 91 ? 101 : start + 9;
+            if (start == 31) { end = 40; }
+            string batch = "M" + start.ToString("D3") + "-M" + end.ToString("D3");
+            bool oldBatch = start <= 60;
+            progress.batches.Add(new Dictionary<string, object> {
+                {"batch", batch}, {"status", oldBatch ? "completed" : (start >= firstId && start <= lastId ? "completed" : "pending")},
+                {"ids", oldBatch ? GetIdRange(start, end) : (start >= firstId && start <= lastId ? Array.ConvertAll(specs, spec => spec.id) : GetIdRange(start, end))},
+                {"models", "Hierarquias 3D distintas com colliders, pivot VR e animacao procedural"}, {"prefabs", oldBatch || (start >= firstId && start <= lastId) ? "Assets/Monsters/Prefabs/" + batch : "Pendente"}, {"evolutions", "Nenhuma definida; referencias insuficientes"}
+            });
+        }
+        File.WriteAllText(MonsterRoot + "/Data/MonsterCreationProgress.json", JsonUtility.ToJson(progress, true));
+    }
+
+    private static string[] GetIdRange(int first, int last)
+    {
+        var ids = new List<string>();
+        for (int i = first; i <= last; i++) ids.Add("M" + i.ToString("D3"));
+        return ids.ToArray();
+    }
+
+    private static string GetExistingOrNewMonsterName(string id)
+    {
+        var known = new Dictionary<string,string> {
+            {"M001","Brumar"},{"M002","Pyrrik"},{"M003","Folhurno"},{"M004","Voltaris"},{"M005","Arenox"},{"M006","Nymora"},{"M007","Cravel"},{"M008","Celestia"},{"M009","Mordrill"},{"M010","Sopor"},
+            {"M011","Solnix"},{"M012","Glacivex"},{"M013","Mossgrim"},{"M014","Kairo"},{"M015","Terragon"},{"M016","Corallin"},{"M017","Noxara"},{"M018","Luxwing"},{"M019","Ferrovul"},{"M020","Astralyn"},
+            {"M021","Cindrak"},{"M022","Frosthorn"},{"M023","Sylvaro"},{"M024","Voltrik"},{"M025","Geodrum"},{"M026","Maridune"},{"M027","Umbryx"},{"M028","Solara"},{"M029","Ferrugrim"},{"M030","Aetheron"},
+            {"M031","Vulkarn"},{"M032","Borealis"},{"M033","Thornback"},{"M034","Stormule"},{"M035","Quarzard"},{"M036","Pelagryn"},{"M037","Vesperak"},{"M038","Heliora"},{"M039","Cogwraith"},{"M040","Nyxvault"},
+            {"M041","Pyrolisk"},{"M042","Frostbite"},{"M043","Venophyll"},{"M044","Ampereon"},{"M045","Basalith"},{"M046","Shellwave"},{"M047","Duskfang"},{"M048","Prismbee"},{"M049","Gearfin"},{"M050","Voidloom"},
+            {"M051","Embermaw"},{"M052","Cryoseal"},{"M053","Mycelion"},{"M054","Galvanox"},{"M055","Geodeclaw"},{"M056","Nautira"},{"M057","Grimowl"},{"M058","Sunscarab"},{"M059","Rivetray"},{"M060","Nullwyrm"}
+        };
+        if (known.TryGetValue(id, out var name)) return name;
+        for (int i = 61; i <= 101; i++)
+        {
+            if (id == "M"+i.ToString("D3"))
+            {
+                foreach (var spec in new[] {BuildSpecsM061M070(), BuildSpecsM071M080(), BuildSpecsM081M090(), BuildSpecsM091M101()})
+                    foreach (var item in spec) if (item.id == id) return item.name;
+            }
+        }
+        return "";
     }
 
     private static GameObject CreatePrimitive(PrimitiveType type, string name, Transform parent, Vector3 position, Vector3 scale, Material material)

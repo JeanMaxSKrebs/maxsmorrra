@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M035_Quarzard
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M035
+  monsterName: Quarzard
+  species: "Lagarto Geod\xE9sico"
+  description: "R\xE9ptil compacto com geodos nas costas que concentram vibra\xE7\xF5es."
+  element: Terra
+  biome: Campos de Quartzo
+  rarity: Rara
+  level: 1
+  health: 152
+  attack: 20
+  defense: 26
+  speed: 7
+  experience: 109
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Garfada S\xEDsmica"
+  - "C\xFApula Quarz\xEDtica"
+  passiveAbility: Casca Cristalina
+  preferredDungeon: Galeria de Quartzo
+  preferredHabitat: Campos minerais
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

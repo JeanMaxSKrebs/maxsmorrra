@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M101_Worldroot
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M101
+  monsterName: Worldroot
+  species: "Guardi\xE3o do Eixo"
+  description: "Colosso vivo que entrela\xE7a raiz, pedra, mar, fogo e c\xE9u em um \xFAnico n\xFAcleo."
+  element: Equilibrio
+  biome: Eixo Primevo
+  rarity: "M\xEDtica"
+  level: 1
+  health: 260
+  attack: 50
+  defense: 45
+  speed: 22
+  experience: 400
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Raiz do Mundo
+  - Eixo Elemental
+  passiveAbility: Ordem Primeva
+  preferredDungeon: "N\xFAcleo do Mundo"
+  preferredHabitat: Todos os biomas
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

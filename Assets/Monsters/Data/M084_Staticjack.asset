@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M084_Staticjack
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M084
+  monsterName: Staticjack
+  species: "Coelho Est\xE1tico"
+  description: "Pequeno corredor com orelhas met\xE1licas que acumulam cargas sucessivas."
+  element: Eletrico
+  biome: Campo Condutor
+  rarity: Rara
+  level: 1
+  health: 174
+  attack: 37
+  defense: 21
+  speed: 31
+  experience: 248
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - Galope Volt
+  - Orelha Rastreadora
+  passiveAbility: "Carga em Sequ\xEAncia"
+  preferredDungeon: Campo de Antenas
+  preferredHabitat: "Pradarias el\xE9tricas"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.

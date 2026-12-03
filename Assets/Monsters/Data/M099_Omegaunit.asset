@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b51da54a80c0cb64e9d36d4a38ee8615, type: 3}
+  m_Name: M099_Omegaunit
+  m_EditorClassIdentifier: Assembly-CSharp::MAXSMORRA.Monsters.MonsterData
+  monsterId: M099
+  monsterName: Omegaunit
+  species: "Sentinela \xD4mega"
+  description: "M\xE1quina final de m\xFAltiplos bra\xE7os constru\xEDda para manter um selo industrial."
+  element: Metal
+  biome: "Fortaleza \xD4mega"
+  rarity: "Lend\xE1ria"
+  level: 1
+  health: 250
+  attack: 43
+  defense: 42
+  speed: 18
+  experience: 352
+  evolutionStage: 1
+  evolutionTarget: 
+  abilities:
+  - "Protocolo \xD4mega"
+  - "Bra\xE7o de Selo"
+  passiveAbility: "Reinicializa\xE7\xE3o"
+  preferredDungeon: Fortaleza Central
+  preferredHabitat: "Instala\xE7\xF5es finais"
+  visualReferences: Nenhum spritesheet ou imagem 2D confirmado no workspace; design original.
