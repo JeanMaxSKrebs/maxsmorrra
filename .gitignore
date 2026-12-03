@@ -40,3 +40,13 @@ NUL
 
 # Burst and IL2CPP
 BurstAotSettings_*.json
+
+# Unity Android build temporaries
+.utmp/
+Builds/
+
+# Arquivos HTML e downloads de ícones fora do projeto Unity
+/Assets/icon.html
+/Assets/icon.html.meta
+/Assets/icon_files/
+/Assets/icon_files.meta

@@ -41,8 +41,7 @@ public class DungeonBuildController : MonoBehaviour
         if (preview == null || selectedItem == null) return;
         Vector3 position = preview.transform.position;
         if (grid != null && !grid.IsValid(position, selectedItem.Footprint, preview.transform.rotation)) return;
-        GameObject placed = Instantiate(selectedItem.gameObject, position, preview.transform.rotation);
-        placed.name = selectedItem.ItemName + "_Placed";
+        GameObject placed = Instantiate(selectedItem.PreviewPrefab, position, preview.transform.rotation); placed.name = selectedItem.ItemName + "_Placed";
         placed.tag = "DungeonPlaced";
         foreach (Collider collider in placed.GetComponentsInChildren<Collider>(true)) collider.enabled = true;
     }

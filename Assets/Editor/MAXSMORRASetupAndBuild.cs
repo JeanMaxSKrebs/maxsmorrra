@@ -7,7 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
+using UnityEditor.Build;
 public static class MAXSMORRASetupAndBuild
 {
     static readonly string[] RequiredScenes =
@@ -134,7 +134,7 @@ public static class MAXSMORRASetupAndBuild
         if (canvas == null)
             throw new InvalidOperationException("MAXSMORRACanvas nao encontrado. Execute primeiro MAXSMORRA > INSTALAR PROJETO AUTOMATICAMENTE.");
 
-        Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindFirstObjectByType<Camera>();
+        Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindAnyObjectByType<Camera>();
         if (camera == null)
             throw new InvalidOperationException("A cena do menu nao tem Camera. Preserve a camera/XR Origin do VR Template.");
 
@@ -155,14 +155,14 @@ public static class MAXSMORRASetupAndBuild
     {
         Scene scene = EditorSceneManager.OpenScene(RequiredScenes[2], OpenSceneMode.Single);
 
-        Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindFirstObjectByType<Camera>();
+        Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindAnyObjectByType<Camera>();
         if (camera == null)
             throw new InvalidOperationException("A cena 02_DungeonBuilder nao tem camera. Mantenha o XR Origin/Camera do VR Template.");
 
         if (!camera.CompareTag("MainCamera"))
             camera.tag = "MainCamera";
 
-        if (UnityEngine.Object.FindFirstObjectByType<DungeonBuilderManager>() == null)
+        if (UnityEngine.Object.FindAnyObjectByType<DungeonBuilderManager>() == null)
         {
             GameObject runtime = new GameObject("MAXSMORRA_DungeonRuntime");
             runtime.AddComponent<DungeonBuilderManager>();
@@ -180,10 +180,10 @@ public static class MAXSMORRASetupAndBuild
         EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         // Keep the project's configured Android minimum SDK (currently API 34).
-        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.companyName = "JMAX LTDA";
         PlayerSettings.productName = "MAXSMORRA";
-        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.jmaxltda.maxsmorra");
+        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.jmaxltda.maxsmorra");
 
         Directory.CreateDirectory("Builds/Android");
         BuildPlayerOptions options = new BuildPlayerOptions

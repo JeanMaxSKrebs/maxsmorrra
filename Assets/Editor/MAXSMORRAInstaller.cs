@@ -31,6 +31,90 @@ public class MAXSMORRAInstaller : EditorWindow
         BuildScenes();
     }
 
+    public static void InstallForBatch(bool rebuildXrScenes)
+    {
+        const string sourceScene = "Assets/Scenes/BasicScene.unity";
+        const string scenesFolder = "Assets/Scenes";
+        const string backupRoot = "Assets/Scenes/BackupBeforeXRBuild";
+
+        if (!File.Exists(sourceScene))
+            throw new FileNotFoundException(
+                "BasicScene.unity nao encontrada. Nao foi possivel preparar as cenas XR."
+            );
+
+        if (!AssetDatabase.IsValidFolder(backupRoot))
+            AssetDatabase.CreateFolder(scenesFolder, "BackupBeforeXRBuild");
+
+        string backupFolder = backupRoot + "/" +
+            System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
+
+        AssetDatabase.CreateFolder(backupRoot,
+            System.DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+
+        string[] scenePaths =
+        {
+        "Assets/Scenes/00_Introduction.unity",
+        "Assets/Scenes/01_MainMenu.unity",
+        "Assets/Scenes/02_DungeonBuilder.unity"
+    };
+
+        // Faz backup das cenas atuais antes de substitui-las.
+        foreach (string scenePath in scenePaths)
+        {
+            if (!File.Exists(scenePath))
+                continue;
+
+            string backupPath = backupFolder + "/" +
+                Path.GetFileName(scenePath);
+
+            if (!AssetDatabase.CopyAsset(scenePath, backupPath))
+                throw new IOException(
+                    "Nao foi possivel criar backup de: " + scenePath
+                );
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+
+        // Usa a BasicScene, que possui a estrutura XR do projeto.
+        foreach (string scenePath in scenePaths)
+        {
+            if (File.Exists(scenePath))
+                AssetDatabase.DeleteAsset(scenePath);
+
+            if (!AssetDatabase.CopyAsset(sourceScene, scenePath))
+                throw new IOException(
+                    "Nao foi possivel criar a cena XR: " + scenePath
+                );
+        }
+
+        AssetDatabase.Refresh();
+
+        // Reconstrói introdução e menu, preservando o XR Origin.
+        BuildIntroduction(scenePaths[0]);
+        BuildMenu(scenePaths[1]);
+
+        EditorBuildSettings.scenes = new[]
+        {
+        new EditorBuildSettingsScene(scenePaths[0], true),
+        new EditorBuildSettingsScene(scenePaths[1], true),
+        new EditorBuildSettingsScene(scenePaths[2], true)
+    };
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+
+        Debug.Log(
+            "MAXSMORRA: cenas XR preparadas. Backup salvo em " +
+            backupFolder
+        );
+
+        EditorSceneManager.OpenScene(
+            scenePaths[2],
+            OpenSceneMode.Single
+        );
+    }
+
     static void CreateFolders()
     {
         string[] folders =
