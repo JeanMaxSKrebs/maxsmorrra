@@ -185,12 +185,17 @@ public static class MAXSMORRASetupAndBuild
         if (!camera.CompareTag("MainCamera"))
             camera.tag = "MainCamera";
 
-        if (UnityEngine.Object.FindAnyObjectByType<DungeonBuilderManager>() == null)
+        DungeonBuilderManager manager = UnityEngine.Object.FindAnyObjectByType<DungeonBuilderManager>();
+        if (manager == null)
         {
             GameObject runtime = new GameObject("MAXSMORRA_DungeonRuntime");
-            runtime.AddComponent<DungeonBuilderManager>();
+            manager = runtime.AddComponent<DungeonBuilderManager>();
             Debug.Log("MAXSMORRA: DungeonBuilderManager adicionado a cena.");
         }
+
+        // Garante uma plataforma física no ponto inicial do XR Origin.
+        if (manager.GetComponent<MAXSMORRASafetyFloor>() == null)
+            manager.gameObject.AddComponent<MAXSMORRASafetyFloor>();
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
