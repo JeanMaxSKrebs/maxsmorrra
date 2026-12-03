@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -93,6 +94,7 @@ public static class MAXSMORRASetupAndBuild
             if (!File.Exists(scenePath))
                 throw new FileNotFoundException("A cena obrigatoria continua ausente depois da instalacao automatica: " + scenePath);
 
+        PrepareIntroductionScene();
         PrepareMenuScene();
         PrepareGameScene();
 
@@ -121,9 +123,28 @@ public static class MAXSMORRASetupAndBuild
         return false;
     }
 
+    static void PrepareIntroductionScene()
+    {
+        Scene scene = EditorSceneManager.OpenScene(RequiredScenes[0], OpenSceneMode.Single);
+        RemoveTemplateDemoRoots(scene);
+
+        Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindAnyObjectByType<Camera>();
+        if (camera == null)
+            throw new InvalidOperationException("A cena de introducao nao tem Camera XR.");
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (Canvas canvas in root.GetComponentsInChildren<Canvas>(true))
+                if (canvas.name == "IntroductionCanvas")
+                    canvas.worldCamera = camera;
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+    }
+
     static void PrepareMenuScene()
     {
         Scene scene = EditorSceneManager.OpenScene(RequiredScenes[1], OpenSceneMode.Single);
+        RemoveTemplateDemoRoots(scene);
         Canvas canvas = null;
 
         foreach (GameObject root in scene.GetRootGameObjects())
@@ -154,6 +175,8 @@ public static class MAXSMORRASetupAndBuild
     static void PrepareGameScene()
     {
         Scene scene = EditorSceneManager.OpenScene(RequiredScenes[2], OpenSceneMode.Single);
+        RemoveTemplateDemoRoots(scene);
+        EnsureDungeonFloor();
 
         Camera camera = Camera.main != null ? Camera.main : UnityEngine.Object.FindAnyObjectByType<Camera>();
         if (camera == null)
@@ -171,6 +194,44 @@ public static class MAXSMORRASetupAndBuild
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
+    }
+
+    // Remove apenas as raizes conhecidas do ambiente/tutorial do SampleScene.
+    // XR Origin, EventSystem, locomocao, luzes e Teleport Area sao preservados.
+    static void RemoveTemplateDemoRoots(Scene scene)
+    {
+        HashSet<string> demoRoots = new HashSet<string>
+        {
+            "Environment", "CoachingCardRoot", "Interactables", "UI", "Grid",
+            "Card 1", "Card 2", "Card 3", "Card 4", "Card 5", "Card 6", "Card 7",
+            "PanelOutline", "Button Front", "Button Back", "Text Poke Button Special"
+        };
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (demoRoots.Contains(root.name))
+            {
+                Debug.Log("MAXSMORRA: removendo objeto de demonstracao da cena: " + root.name);
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+    }
+
+    static void EnsureDungeonFloor()
+    {
+        if (GameObject.Find("MAXSMORRA_DungeonFloor") != null)
+            return;
+
+        GameObject floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
+        floor.name = "MAXSMORRA_DungeonFloor";
+        floor.transform.position = new Vector3(0f, -0.025f, 0f);
+        floor.transform.localScale = new Vector3(10f, 1f, 10f);
+
+        Renderer renderer = floor.GetComponent<Renderer>();
+        if (renderer != null)
+            renderer.sharedMaterial.color = new Color(0.12f, 0.13f, 0.16f, 1f);
+
+        Debug.Log("MAXSMORRA: piso-base de 100 x 100 metros criado para o Dungeon Builder.");
     }
 
     static BuildReport BuildAndroid()
